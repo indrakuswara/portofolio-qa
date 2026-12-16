@@ -200,6 +200,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(kpiText, /mandatory checks/);
   assert.match(kpiText, /reproduced each issue until the evidence matched/);
   assert.match(kpiText, /root cause analysis \(RCA\)/);
+  assert.match(kpiText, /UAT with the client/);
+  assert.match(kpiText, /Business Development team in preparing live data/);
   assert.match(kpiText, /timeline promised to the client was met/);
   assert.match(kpi.tools, /Postman/);
 });
