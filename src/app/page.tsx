@@ -39,7 +39,6 @@ export default function Home() {
         <p className="philosophy">
           &ldquo;{content.philosophy.quote}&rdquo; {content.philosophy.note}
         </p>
-        <p>{content.target}</p>
       </section>
 
       <section id="experience">

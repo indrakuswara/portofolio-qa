@@ -37,11 +37,17 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--text);
   text-decoration: none;
 }
 
 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  color: var(--accent);
   text-decoration: underline;
 }
 

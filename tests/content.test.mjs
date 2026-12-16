@@ -106,10 +106,13 @@ test("samples showcase four QA artifacts", () => {
   assert.ok(table && table.rows.length === 10, "test cases table must hold exactly 10 rows");
 });
 
-test("philosophy and target are present", () => {
+test("philosophy is present, target line removed", () => {
   assert.match(content.philosophy.quote, /If you are kind to others/);
-  assert.match(content.target, /Senior QA Engineer/);
-  assert.match(content.target, /individual contributor/);
+  assert.ok(!("target" in content), "target field should be removed");
+  assert.ok(
+    !JSON.stringify(content).includes("Next target"),
+    "target sentence should be gone from content"
+  );
 });
 
 const sourceFiles = [
@@ -132,6 +135,19 @@ test("page is a clean document: CV link kept, mascot hero gone", () => {
   assert.ok(
     existsSync(new URL("../public/IndraKuswara_CV.pdf", import.meta.url)),
     "renamed CV PDF missing from public/"
+  );
+});
+
+test("all links are black and tab icon matches the clean design", () => {
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /^a \{[^}]*color: var\(--text\)/m);
+  assert.ok(
+    existsSync(new URL("../src/app/icon.png", import.meta.url)),
+    "tab icon missing"
+  );
+  assert.ok(
+    existsSync(new URL("../src/app/apple-icon.png", import.meta.url)),
+    "apple icon missing"
   );
 });
 
