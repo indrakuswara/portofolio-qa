@@ -149,6 +149,13 @@ test("all links are black and tab icon matches the clean design", () => {
     existsSync(new URL("../src/app/apple-icon.png", import.meta.url)),
     "apple icon missing"
   );
+  const layout = readFileSync(new URL("../src/app/layout.tsx", import.meta.url), "utf8");
+  assert.match(layout, /images: \["\/og-preview\.png"\]/);
+  assert.ok(!layout.includes("mascot"), "mascot should not be the link preview");
+  assert.ok(
+    existsSync(new URL("../public/og-preview.png", import.meta.url)),
+    "og preview image missing from public/"
+  );
 });
 
 test("copy is English only, no Indonesian filler words", () => {

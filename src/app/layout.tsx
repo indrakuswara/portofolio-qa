@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     description:
       "QA Engineer based in Bekasi, Indonesia. Automation, API and performance testing, with work samples: test plan, test cases, bug report, checklist.",
     type: "website",
-    images: ["/mascot.png"],
+    images: ["/og-preview.png"],
   },
 };
 
