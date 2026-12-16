@@ -15,8 +15,8 @@ test("header states the verified identity", () => {
 test("about carries the verified numbers", () => {
   assert.match(content.about, /7\+ years/);
   assert.match(content.about, /team of 7 QA engineers/);
-  assert.match(content.about, /75%/);
-  assert.match(content.about, /4 hours to under 1 hour/);
+  assert.match(content.about, /Together with my team, I built end-to-end automation suites/);
+  assert.match(content.about, /took 4 hours manually now runs in under 1 hour/);
   assert.match(content.about, /95%/);
   assert.match(content.about, /51 critical features/);
   assert.match(content.about, /data validation across databases and ETL pipelines/);
