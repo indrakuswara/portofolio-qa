@@ -43,7 +43,7 @@ test("experience lists all four roles with detailed bullets", () => {
 test("tools and skills sections are populated", () => {
   const evidencedTools = [
     "Playwright", "Selenium", "Katalon Studio", "Postman", "k6", "Jira",
-    "GitHub Actions", "Git", "MySQL", "MongoDB", "SQLite", "Microsoft Excel",
+    "GitHub Actions", "GitLab", "Git", "MySQL", "MongoDB", "SQLite", "Microsoft Excel",
   ];
   assert.deepEqual(
     [...content.tools].sort(),
@@ -144,6 +144,8 @@ test("page is a clean document: CV link kept, mascot hero gone", () => {
 test("all links are black and tab icon matches the clean design", () => {
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   assert.match(css, /^a \{[^}]*color: var\(--text\)/m);
+  assert.match(css, /^p \{[^}]*text-align: justify/m);
+  assert.match(css, /^li \{[^}]*text-align: justify/m);
   assert.ok(
     existsSync(new URL("../src/app/icon.png", import.meta.url)),
     "tab icon missing"
@@ -222,7 +224,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(suiteText, /95% coverage on new feature releases/);
   assert.match(suiteText, /outside the release train/);
   assert.match(suiteText, /spearhead of our regression results/);
-  assert.match(suite.tools, /Selenium, Gherkin/);
+  assert.match(suite.tools, /Selenium, Gherkin, GitLab/);
+  assert.match(suiteText, /Fleet included in the DMS package at the time/);
 });
 
 test("copy is English only, no Indonesian filler words", () => {

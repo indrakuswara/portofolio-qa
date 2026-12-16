@@ -120,6 +120,8 @@ h2.sample-h {
 
 p {
   margin: 0 0 12px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 ul {
@@ -129,6 +131,8 @@ ul {
 
 li {
   margin-bottom: 4px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .philosophy {
