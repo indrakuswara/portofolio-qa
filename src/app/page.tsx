@@ -98,6 +98,7 @@ export default function Home() {
           <article key={project.title} className="project">
             <h3>{project.title}</h3>
             <p>{rich(project.body)}</p>
+            <p className="tools-line">Tools: {project.tools}</p>
             <p>
               <a href={project.url} target="_blank" rel="noreferrer">
                 {project.linkLabel}

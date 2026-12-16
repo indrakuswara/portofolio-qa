@@ -79,6 +79,10 @@ test("projects carry the verified numbers, without investigation tags", () => {
   assert.match(pact.body, /2 interactions/);
   assert.match(pact.body, /contract verification passing in about/);
   assert.match(pact.body, /2\.4 seconds/);
+  assert.match(deploy.tools, /Playwright, TypeScript, GitHub Actions/);
+  assert.match(pact.tools, /Pact, TypeScript/);
+  assert.match(api.tools, /TypeScript, Zod, k6/);
+  assert.match(sauce.tools, /Playwright, TypeScript, GitHub Actions/);
   for (const project of content.projects) {
     assert.ok(!("tag" in project), `tag should be gone: ${project.title}`);
   }
