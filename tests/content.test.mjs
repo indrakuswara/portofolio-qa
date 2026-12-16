@@ -162,9 +162,9 @@ test("all links are black and tab icon matches the clean design", () => {
 });
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
-  assert.equal(content.workProjects.length, 3);
+  assert.equal(content.workProjects.length, 4);
   const mokas = content.workProjects.find((p) => p.title === "Mokas (Motor Bekas)");
-  assert.equal(content.workProjects[2].title, "Mokas (Motor Bekas)", "oldest work project goes last");
+  assert.equal(content.workProjects[3].title, "Mokas (Motor Bekas)", "oldest work project goes last");
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
   assert.ok(!("period" in mokas), "work projects show no period");
@@ -196,7 +196,7 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(tracking.tools, /SQLite/);
 
   const kpi = content.workProjects.find((p) => p.title === "Performance Management (KPI)");
-  assert.equal(content.workProjects[0].title, "Performance Management (KPI)", "strongest work project leads");
+  assert.equal(content.workProjects[0].title, "Supply Chain Automation Suite (WMS, DMS)", "headline work project leads");
   assert.equal(kpi.title, "Performance Management (KPI)");
   assert.equal(kpi.company, "PT Advotics Teknologi Global");
   assert.ok(!("period" in kpi), "work projects show no period");
@@ -211,6 +211,18 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(kpiText, /Business Development team in preparing live data/);
   assert.match(kpiText, /timeline promised to the client was met/);
   assert.match(kpi.tools, /Postman/);
+
+  const suite = content.workProjects.find((p) => p.title === "Supply Chain Automation Suite (WMS, DMS)");
+  assert.equal(suite.company, "PT Advotics Teknologi Global");
+  assert.ok(!("period" in suite), "work projects show no period");
+  assert.ok(!("role" in suite), "work projects show no job title");
+  const suiteText = suite.bullets.join(" ");
+  assert.match(suiteText, /51 critical features automated/);
+  assert.match(suiteText, /regression cut by 75%, from 4 hours to under 1 hour/);
+  assert.match(suiteText, /95% coverage on new feature releases/);
+  assert.match(suiteText, /outside the release train/);
+  assert.match(suiteText, /spearhead of our regression results/);
+  assert.match(suite.tools, /Selenium, Gherkin/);
 });
 
 test("copy is English only, no Indonesian filler words", () => {
