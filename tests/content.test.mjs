@@ -198,7 +198,14 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(tracking.tools, /SQLite/);
 
   const kpi = content.workProjects.find((p) => p.title === "Performance Management (KPI)");
-  assert.equal(content.workProjects[0].title, "Supply Chain Automation Suite (WMS, DMS)", "headline work project leads");
+  assert.deepEqual(content.workProjects.map((p) => p.title), [
+    "Promotion",
+    "Real-Time Location Tracking",
+    "Supply Chain Automation Suite (WMS, DMS)",
+    "Legacy-to-New UI Migration",
+    "Performance Management (KPI)",
+    "Mokas (Motor Bekas)",
+  ], "work projects in the owner period order");
   assert.equal(kpi.title, "Performance Management (KPI)");
   assert.equal(kpi.company, "PT Advotics Teknologi Global");
   assert.ok(!("period" in kpi), "work projects show no period");
@@ -239,7 +246,6 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(narasiText, /Tested APIs with Postman and JMeter/);
 
   const promo = content.workProjects.find((p) => p.title === "Promotion");
-  assert.equal(content.workProjects[1].title, "Promotion", "big project sits second");
   assert.equal(promo.company, "PT Advotics Teknologi Global");
   assert.ok(!("period" in promo), "work projects show no period");
   assert.ok(!("role" in promo), "work projects show no job title");
