@@ -243,7 +243,7 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(narasiText, /Jakarta regional election/);
   assert.match(narasiText, /ran manually on my local machine rather than in CI/);
   assert.match(narasi.tools, /Playwright, TypeScript, Gherkin, Postman, JMeter, MySQL, Google Analytics, Chrome DevTools/);
-  assert.match(narasiText, /Tested APIs with Postman and JMeter/);
+  assert.match(narasiText, /tested APIs with Postman and JMeter/);
 
   const promo = content.workProjects.find((p) => p.title === "Promotion");
   assert.equal(promo.company, "PT Advotics Teknologi Global");
