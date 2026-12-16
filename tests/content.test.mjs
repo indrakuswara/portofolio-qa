@@ -164,9 +164,9 @@ test("all links are black and tab icon matches the clean design", () => {
 });
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
-  assert.equal(content.workProjects.length, 4);
+  assert.equal(content.workProjects.length, 5);
   const mokas = content.workProjects.find((p) => p.title === "Mokas (Motor Bekas)");
-  assert.equal(content.workProjects[3].title, "Mokas (Motor Bekas)", "oldest work project goes last");
+  assert.equal(content.workProjects[4].title, "Mokas (Motor Bekas)", "oldest work project goes last");
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
   assert.ok(!("period" in mokas), "work projects show no period");
@@ -225,6 +225,17 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(suiteText, /outside the release train/);
   assert.match(suiteText, /spearhead of our regression results/);
   assert.match(suite.tools, /Selenium, Gherkin, GitLab/);
+
+  const narasi = content.workProjects.find((p) => p.title === "Legacy-to-New UI Migration");
+  assert.equal(narasi.company, "Narasi.tv");
+  assert.ok(!("period" in narasi), "work projects show no period");
+  assert.ok(!("role" in narasi), "work projects show no job title");
+  const narasiText = narasi.bullets.join(" ");
+  assert.match(narasiText, /feature parity/);
+  assert.match(narasiText, /ads implementation, page indexing, and scrolling/);
+  assert.match(narasiText, /Jakarta regional election/);
+  assert.match(narasiText, /ran manually on my local machine rather than in CI/);
+  assert.match(narasi.tools, /TypeScript, Gherkin/);
   assert.match(suiteText, /Fleet included in the DMS package at the time/);
 });
 
