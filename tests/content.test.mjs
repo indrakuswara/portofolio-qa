@@ -159,7 +159,7 @@ test("all links are black and tab icon matches the clean design", () => {
 });
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
-  assert.equal(content.workProjects.length, 2);
+  assert.equal(content.workProjects.length, 3);
   const mokas = content.workProjects[0];
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
@@ -188,6 +188,18 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(trackingText, /UAT/);
   assert.ok(!trackingText.includes("OLX"), "Mokas competitor line must not leak here");
   assert.match(tracking.tools, /SQLite/);
+
+  const kpi = content.workProjects[2];
+  assert.equal(kpi.title, "Performance Management (KPI)");
+  assert.equal(kpi.company, "PT Advotics Teknologi Global");
+  assert.ok(!("period" in kpi), "work projects show no period");
+  assert.ok(!("role" in kpi), "work projects show no job title");
+  const kpiText = kpi.bullets.join(" ");
+  assert.match(kpiText, /ETL job that swept data across every 30 minutes/);
+  assert.match(kpiText, /team of about 4 QA engineers/);
+  assert.match(kpiText, /mandatory checks/);
+  assert.match(kpiText, /timeline promised to the client was met/);
+  assert.match(kpi.tools, /Postman/);
 });
 
 test("copy is English only, no Indonesian filler words", () => {
