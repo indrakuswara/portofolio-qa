@@ -123,6 +123,11 @@ export default function Home() {
         </ul>
       </section>
 
+      <section id="education">
+        <h2>Education</h2>
+        <p>{content.education}</p>
+      </section>
+
       <footer id="contact">
         <h2>Contact</h2>
         <p>

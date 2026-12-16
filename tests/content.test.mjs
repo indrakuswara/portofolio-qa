@@ -57,7 +57,13 @@ test("tools and skills sections are populated", () => {
 
 test("projects carry the verified numbers, without investigation tags", () => {
   assert.equal(content.projects.length, 4);
-  const [sauce, api, deploy, pact] = content.projects;
+  const [deploy, pact, api, sauce] = content.projects;
+  assert.deepEqual(content.projects.map((p) => p.title), [
+    "Deploy Validation Automation",
+    "Contract Testing with Pact",
+    "API Testing + k6 Performance",
+    "SauceDemo E2E Automation",
+  ], "rarest personal projects lead, SauceDemo last");
   assert.match(sauce.body, /78 test cases/);
   assert.match(sauce.body, /233 assertions/);
   assert.match(sauce.body, /3 browsers/);
@@ -66,15 +72,13 @@ test("projects carry the verified numbers, without investigation tags", () => {
   assert.match(api.body, /5 performance scenarios/);
   assert.equal(api.url, "https://github.com/indrakuswara/api-testing-k6");
   assert.equal(deploy.url, "https://github.com/indrakuswara/perpustakaan-shalawat");
-  assert.match(deploy.body, /27 tests/);
-  assert.match(deploy.body, /23 passed/);
-  assert.match(deploy.body, /0 failed/);
-  assert.match(deploy.body, /20 screenshots/);
+  assert.match(deploy.body, /48 passed, 0 failed/);
+  assert.match(deploy.body, /22 local-environment tests skipped in production by design/);
+  assert.match(deploy.body, /63 screenshots/);
   assert.equal(pact.url, "https://github.com/indrakuswara/contract-testing-pact");
   assert.match(pact.body, /2 interactions/);
-  assert.match(pact.body, /27 tests listed/);
-  assert.match(pact.body, /23 passed/);
-  assert.match(pact.body, /0 failed/);
+  assert.match(pact.body, /contract verification passing in about/);
+  assert.match(pact.body, /2\.4 seconds/);
   for (const project of content.projects) {
     assert.ok(!("tag" in project), `tag should be gone: ${project.title}`);
   }
@@ -257,6 +261,9 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(promoText, /rounding configuration closed the calculation gap/);
   assert.match(promoText, /like contract testing but for calculations/);
   assert.match(promoText, /over 150 bugs found/);
+  assert.match(content.education, /Universitas Gunadarma \(2012-2016\)/);
+  assert.match(JSON.stringify(content.experience), /web, Android, and iOS/, "iOS evidence at Advotics");
+  assert.match(narasiText, /web, Android, and iOS/, "iOS evidence at Narasi");
   assert.match(promoText, /\*\*over 150 bugs found\*\*/, "key numbers carry bold markers");
   const pageSrc = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.match(pageSrc, /<strong/, "page renders bold markers as strong");
