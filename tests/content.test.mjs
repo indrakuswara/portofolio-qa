@@ -198,6 +198,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(kpiText, /ETL job that swept data across every 30 minutes/);
   assert.match(kpiText, /team of about 4 QA engineers/);
   assert.match(kpiText, /mandatory checks/);
+  assert.match(kpiText, /reproduced each issue until the evidence matched/);
+  assert.match(kpiText, /root cause analysis \(RCA\)/);
   assert.match(kpiText, /timeline promised to the client was met/);
   assert.match(kpi.tools, /Postman/);
 });
