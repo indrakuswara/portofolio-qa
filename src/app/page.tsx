@@ -27,7 +27,8 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Tools &amp; Skills</a>
-          <a href="#projects">Projects</a>
+          <a href="#work-projects">Work Projects</a>
+          <a href="#projects">Personal Projects</a>
           <a href="#samples">Samples</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -68,8 +69,24 @@ export default function Home() {
         <p>{content.softSkills.join(" · ")}</p>
       </section>
 
+      <section id="work-projects">
+        <h2>Work Projects</h2>
+        {content.workProjects.map((project) => (
+          <article key={project.title} className="work-project">
+            <h3>{project.title}</h3>
+            <p className="company">{project.company}</p>
+            <ul>
+              {project.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
+            <p className="tools-line">Tools: {project.tools}</p>
+          </article>
+        ))}
+      </section>
+
       <section id="projects">
-        <h2>Projects</h2>
+        <h2>Personal Projects</h2>
         {content.projects.map((project) => (
           <article key={project.title} className="project">
             <h3>{project.title}</h3>

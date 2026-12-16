@@ -145,6 +145,20 @@ li {
   margin-top: 24px;
 }
 
+.work-project h3 {
+  margin-top: 24px;
+  margin-bottom: 2px;
+}
+
+.work-project .company {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.work-project .tools-line {
+  color: var(--muted);
+}
+
 .samples {
   list-style: none;
   padding-left: 0;

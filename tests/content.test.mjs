@@ -158,6 +158,24 @@ test("all links are black and tab icon matches the clean design", () => {
   );
 });
 
+test("work projects carry the approved Mokas entry, no period or job title", () => {
+  assert.equal(content.workProjects.length, 1);
+  const mokas = content.workProjects[0];
+  assert.equal(mokas.title, "Mokas (Motor Bekas)");
+  assert.equal(mokas.company, "PT Moladin Digital Indonesia");
+  assert.ok(!("period" in mokas), "work projects show no period");
+  assert.ok(!("role" in mokas), "work projects show no job title");
+  const text = mokas.bullets.join(" ");
+  assert.match(text, /new Moladin product/);
+  assert.match(text, /brainstorming/);
+  assert.match(text, /OLX/);
+  assert.match(text, /UAT/);
+  assert.match(mokas.tools, /Jira/);
+  const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /<h2>Work Projects<\/h2>/);
+  assert.match(page, /<h2>Personal Projects<\/h2>/);
+});
+
 test("copy is English only, no Indonesian filler words", () => {
   const all = (JSON.stringify(content) + sourceFiles.join("\n")).toLowerCase();
   for (const word of ["saya", "dengan", "yang", "dan ", "tahun", "pengalaman", "unduh"]) {
