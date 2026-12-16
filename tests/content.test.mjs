@@ -159,7 +159,7 @@ test("all links are black and tab icon matches the clean design", () => {
 });
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
-  assert.equal(content.workProjects.length, 1);
+  assert.equal(content.workProjects.length, 2);
   const mokas = content.workProjects[0];
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
@@ -174,6 +174,18 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /<h2>Work Projects<\/h2>/);
   assert.match(page, /<h2>Personal Projects<\/h2>/);
+
+  const tracking = content.workProjects[1];
+  assert.equal(tracking.title, "Real-Time Location Tracking");
+  assert.equal(tracking.company, "PT Advotics Teknologi Global");
+  assert.ok(!("period" in tracking), "work projects show no period");
+  assert.ok(!("role" in tracking), "work projects show no job title");
+  const trackingText = tracking.bullets.join(" ");
+  assert.match(trackingText, /real devices against Android emulators/);
+  assert.match(trackingText, /battery drain and overheating/);
+  assert.match(trackingText, /UAT/);
+  assert.ok(!trackingText.includes("OLX"), "Mokas competitor line must not leak here");
+  assert.match(tracking.tools, /SQLite/);
 });
 
 test("copy is English only, no Indonesian filler words", () => {
