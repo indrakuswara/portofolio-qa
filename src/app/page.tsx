@@ -1,5 +1,12 @@
 import content from "../content.json";
 
+// Renders **bold** markers from content.json as <strong>.
+function rich(text: string) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? <strong key={i}>{part}</strong> : part,
+  );
+}
+
 export default function Home() {
   return (
     <main className="page">
@@ -36,7 +43,7 @@ export default function Home() {
 
       <section id="about">
         <h2>About</h2>
-        <p>{content.about}</p>
+        <p>{rich(content.about)}</p>
         <p className="philosophy">
           &ldquo;{content.philosophy.quote}&rdquo; {content.philosophy.note}
         </p>
@@ -52,7 +59,7 @@ export default function Home() {
             </h3>
             <ul>
               {job.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+                <li key={bullet}>{rich(bullet)}</li>
               ))}
             </ul>
           </article>
@@ -77,7 +84,7 @@ export default function Home() {
             <p className="company">{project.company}</p>
             <ul>
               {project.bullets.map((bullet) => (
-                <li key={bullet}>{bullet}</li>
+                <li key={bullet}>{rich(bullet)}</li>
               ))}
             </ul>
             <p className="tools-line">Tools: {project.tools}</p>
@@ -90,7 +97,7 @@ export default function Home() {
         {content.projects.map((project) => (
           <article key={project.title} className="project">
             <h3>{project.title}</h3>
-            <p>{project.body}</p>
+            <p>{rich(project.body)}</p>
             <p>
               <a href={project.url} target="_blank" rel="noreferrer">
                 {project.linkLabel}

@@ -16,7 +16,7 @@ test("about carries the verified numbers", () => {
   assert.match(content.about, /7\+ years/);
   assert.match(content.about, /team of 7 QA engineers/);
   assert.match(content.about, /Together with my team, I built end-to-end automation suites/);
-  assert.match(content.about, /took 4 hours manually now runs in under 1 hour/);
+  assert.match(content.about, /took 4 hours manually now runs in \*\*under 1 hour\*\*/);
   assert.match(content.about, /95%/);
   assert.match(content.about, /51 critical features/);
   assert.match(content.about, /data validation across databases and ETL pipelines/);
@@ -227,8 +227,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.ok(!("role" in suite), "work projects show no job title");
   const suiteText = suite.bullets.join(" ");
   assert.match(suiteText, /51 critical features automated/);
-  assert.match(suiteText, /regression cut by 75%, from 4 hours to under 1 hour/);
-  assert.match(suiteText, /95% coverage on new feature releases/);
+  assert.match(suiteText, /regression cut by \*\*75%\*\*, from 4 hours to \*\*under 1 hour\*\*/);
+  assert.match(suiteText, /\*\*95% coverage\*\* on new feature releases/);
   assert.match(suiteText, /outside the release train/);
   assert.match(suiteText, /spearhead of our regression results/);
   assert.match(suite.tools, /Selenium, Gherkin, GitLab/);
@@ -257,6 +257,9 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(promoText, /rounding configuration closed the calculation gap/);
   assert.match(promoText, /like contract testing but for calculations/);
   assert.match(promoText, /over 150 bugs found/);
+  assert.match(promoText, /\*\*over 150 bugs found\*\*/, "key numbers carry bold markers");
+  const pageSrc = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  assert.match(pageSrc, /<strong/, "page renders bold markers as strong");
   assert.match(promo.tools, /Postman/);
   assert.match(narasiText, /Inspected network requests in browser DevTools/);
   assert.match(suiteText, /Fleet included in the DMS package at the time/);
