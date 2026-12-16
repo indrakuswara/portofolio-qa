@@ -262,6 +262,14 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(promoText, /like contract testing but for calculations/);
   assert.match(promoText, /over 150 bugs found/);
   assert.match(content.education, /Universitas Gunadarma \(2012-2016\)/);
+  const leadText = content.experience[0].bullets.join(" ");
+  assert.match(leadText, /On every project, set the testing procedure and mandatory checks/);
+  assert.match(leadText, /monthly one-on-ones/);
+  assert.match(leadText, /QA hiring and onboarding/);
+  assert.match(leadText, /hire or no-hire decision/);
+  assert.match(leadText, /KPI metrics/);
+  assert.match(leadText, /junior, mid-level, and senior/);
+  assert.match(leadText, /Made the automation suite the regression reference/);
   assert.match(JSON.stringify(content.experience), /web, Android, and iOS/, "iOS evidence at Advotics");
   assert.match(narasiText, /web, Android, and iOS/, "iOS evidence at Narasi");
   assert.match(promoText, /\*\*over 150 bugs found\*\*/, "key numbers carry bold markers");
