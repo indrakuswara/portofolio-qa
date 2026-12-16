@@ -183,6 +183,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   const trackingText = tracking.bullets.join(" ");
   assert.match(trackingText, /real devices against Android emulators/);
   assert.match(trackingText, /battery drain and overheating/);
+  assert.match(trackingText, /exported the app's SQLite database/);
+  assert.match(trackingText, /killing the app/);
   assert.match(trackingText, /UAT/);
   assert.ok(!trackingText.includes("OLX"), "Mokas competitor line must not leak here");
   assert.match(tracking.tools, /SQLite/);
