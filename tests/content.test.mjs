@@ -19,6 +19,9 @@ test("about carries the verified numbers", () => {
   assert.match(content.about, /4 hours to under 1 hour/);
   assert.match(content.about, /95%/);
   assert.match(content.about, /51 critical features/);
+  assert.match(content.about, /data validation across databases and ETL pipelines/);
+  assert.match(content.about, /UAT directly with enterprise clients/);
+  assert.match(content.about, /root cause analysis from production data/);
 });
 
 test("experience lists all four roles with detailed bullets", () => {
@@ -40,7 +43,7 @@ test("experience lists all four roles with detailed bullets", () => {
 test("tools and skills sections are populated", () => {
   const evidencedTools = [
     "Playwright", "Selenium", "Katalon Studio", "Postman", "k6", "Jira",
-    "GitHub Actions", "Git", "MySQL", "MongoDB", "Microsoft Excel",
+    "GitHub Actions", "Git", "MySQL", "MongoDB", "SQLite", "Microsoft Excel",
   ];
   assert.deepEqual(
     [...content.tools].sort(),
@@ -160,7 +163,8 @@ test("all links are black and tab icon matches the clean design", () => {
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
   assert.equal(content.workProjects.length, 3);
-  const mokas = content.workProjects[0];
+  const mokas = content.workProjects.find((p) => p.title === "Mokas (Motor Bekas)");
+  assert.equal(content.workProjects[2].title, "Mokas (Motor Bekas)", "oldest work project goes last");
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
   assert.ok(!("period" in mokas), "work projects show no period");
@@ -170,12 +174,13 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(text, /brainstorming/);
   assert.match(text, /OLX/);
   assert.match(text, /UAT/);
+  assert.match(text, /Result: the new product shipped/);
   assert.match(mokas.tools, /Jira/);
   const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /<h2>Work Projects<\/h2>/);
   assert.match(page, /<h2>Personal Projects<\/h2>/);
 
-  const tracking = content.workProjects[1];
+  const tracking = content.workProjects.find((p) => p.title === "Real-Time Location Tracking");
   assert.equal(tracking.title, "Real-Time Location Tracking");
   assert.equal(tracking.company, "PT Advotics Teknologi Global");
   assert.ok(!("period" in tracking), "work projects show no period");
@@ -185,11 +190,13 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(trackingText, /battery drain and overheating/);
   assert.match(trackingText, /exported the app's SQLite database/);
   assert.match(trackingText, /killing the app/);
+  assert.match(trackingText, /Result: features shipped in line with requirements, and post-release location gaps were traced/);
   assert.match(trackingText, /UAT/);
   assert.ok(!trackingText.includes("OLX"), "Mokas competitor line must not leak here");
   assert.match(tracking.tools, /SQLite/);
 
-  const kpi = content.workProjects[2];
+  const kpi = content.workProjects.find((p) => p.title === "Performance Management (KPI)");
+  assert.equal(content.workProjects[0].title, "Performance Management (KPI)", "strongest work project leads");
   assert.equal(kpi.title, "Performance Management (KPI)");
   assert.equal(kpi.company, "PT Advotics Teknologi Global");
   assert.ok(!("period" in kpi), "work projects show no period");
