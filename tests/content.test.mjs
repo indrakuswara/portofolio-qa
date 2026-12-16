@@ -17,7 +17,7 @@ test("about carries the verified numbers", () => {
   assert.match(content.about, /team of 7 QA engineers/);
   assert.match(content.about, /Together with my team, I built end-to-end automation suites/);
   assert.match(content.about, /took 4 hours manually now runs in \*\*under 1 hour\*\*/);
-  assert.match(content.about, /95%/);
+  assert.match(content.about, /automation covering 95% of features/);
   assert.match(content.about, /51 critical features/);
   assert.match(content.about, /data validation across databases and ETL pipelines/);
   assert.match(content.about, /UAT directly with enterprise clients/);
@@ -232,7 +232,7 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   const suiteText = suite.bullets.join(" ");
   assert.match(suiteText, /51 critical features automated/);
   assert.match(suiteText, /regression cut by \*\*75%\*\*, from 4 hours to \*\*under 1 hour\*\*/);
-  assert.match(suiteText, /\*\*95% coverage\*\* on new feature releases/);
+  assert.match(suiteText, /\*\*95% of features\*\* in new releases covered by automation/);
   assert.match(suiteText, /outside the release train/);
   assert.match(suiteText, /spearhead of our regression results/);
   assert.match(suite.tools, /Selenium, Gherkin, GitLab/);
