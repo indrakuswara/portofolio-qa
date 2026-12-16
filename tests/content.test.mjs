@@ -6,27 +6,58 @@ const content = JSON.parse(
   readFileSync(new URL("../src/content.json", import.meta.url), "utf8")
 );
 
-test("hero states the verified identity", () => {
+test("header states the verified identity", () => {
   assert.equal(content.name, "Indra Kuswara");
   assert.equal(content.role, "QA Engineer");
-  assert.match(content.headline, /I find the bugs/);
-  assert.match(content.intro, /7\+ years/);
-  assert.match(content.intro, /Bekasi, Indonesia/);
+  assert.equal(content.location, "Bekasi, Indonesia");
 });
 
-test("stats match the CV exactly", () => {
-  const byLabel = Object.fromEntries(content.stats.map((s) => [s.label, s.value]));
-  assert.equal(byLabel["regression time"], "-75%");
-  assert.equal(byLabel["new-release coverage"], "95%");
-  assert.equal(byLabel["features automated"], "51");
-  assert.equal(byLabel["QA experience"], "7+ yrs");
+test("about carries the verified numbers", () => {
+  assert.match(content.about, /7\+ years/);
+  assert.match(content.about, /team of 7 QA engineers/);
+  assert.match(content.about, /75%/);
+  assert.match(content.about, /4 hours to under 1 hour/);
+  assert.match(content.about, /95%/);
+  assert.match(content.about, /51 critical features/);
 });
 
-test("projects carry the verified numbers", () => {
+test("experience lists all four roles with detailed bullets", () => {
+  assert.equal(content.experience.length, 4);
+  const companies = content.experience.map((e) => e.company).join(" | ");
+  assert.match(companies, /Advotics/);
+  assert.match(companies, /Narasi\.tv/);
+  assert.match(companies, /Moladin/);
+  assert.equal(content.experience[0].period, "Jan 2021 - Present");
+  for (const job of content.experience) {
+    assert.ok(job.bullets.length >= 3, `too few bullets: ${job.title}`);
+  }
+  const allBullets = content.experience.flatMap((e) => e.bullets).join(" ");
+  assert.match(allBullets, /51 critical features/);
+  assert.match(allBullets, /100% of critical issues/);
+  assert.match(allBullets, /WMS, DMS, ARM, Fleet/);
+});
+
+test("tools and skills sections are populated", () => {
+  const evidencedTools = [
+    "Playwright", "Selenium", "Katalon Studio", "Postman", "k6", "Jira",
+    "GitHub Actions", "Git", "MySQL", "MongoDB", "Microsoft Excel",
+  ];
+  assert.deepEqual(
+    [...content.tools].sort(),
+    [...evidencedTools].sort(),
+    "tools must be exactly the evidenced set, nothing fabricated"
+  );
+  assert.ok(content.techSkills.some((s) => /TypeScript/.test(s)));
+  assert.ok(content.techSkills.some((s) => /contract testing/i.test(s)));
+  assert.ok(content.softSkills.length >= 3);
+});
+
+test("projects carry the verified numbers, without investigation tags", () => {
   assert.equal(content.projects.length, 4);
   const [sauce, api, deploy, pact] = content.projects;
   assert.match(sauce.body, /78 test cases/);
   assert.match(sauce.body, /233 assertions/);
+  assert.match(sauce.body, /3 browsers/);
   assert.equal(sauce.url, "https://github.com/indrakuswara/saucedemo-automation");
   assert.match(api.body, /28 .*API tests/);
   assert.match(api.body, /5 performance scenarios/);
@@ -41,28 +72,38 @@ test("projects carry the verified numbers", () => {
   assert.match(pact.body, /27 tests listed/);
   assert.match(pact.body, /23 passed/);
   assert.match(pact.body, /0 failed/);
-});
-
-test("prose copy passes the No AI Slop filter", () => {
-  for (const field of [content.intro, content.target]) {
-    assert.ok(!field.includes("—"), `em dash in prose: ${field}`);
-  }
   for (const project of content.projects) {
-    assert.ok(!project.body.includes("—"), `em dash in project body: ${project.title}`);
-    assert.ok(!project.body.includes("Not just"), `binary contrast in: ${project.title}`);
+    assert.ok(!("tag" in project), `tag should be gone: ${project.title}`);
   }
-  assert.match(content.intro, /I inspect down to the last half-second/);
-  assert.match(content.projects[1].body, /never hit the public demo API/);
-  assert.match(content.target, /on the individual contributor track/);
 });
 
-test("experience lists all four roles from the CV", () => {
-  assert.equal(content.experience.length, 4);
-  const companies = content.experience.map((e) => e.company).join(" | ");
-  assert.match(companies, /Advotics/);
-  assert.match(companies, /Narasi\.tv/);
-  assert.match(companies, /Moladin/);
-  assert.equal(content.experience[0].period, "2021 — Present");
+test("samples showcase four QA artifacts", () => {
+  assert.equal(content.samples.length, 4);
+  const slugs = content.samples.map((s) => s.slug);
+  assert.deepEqual(slugs, ["test-plan", "test-cases", "bug-report", "checklist"]);
+  for (const sample of content.samples) {
+    assert.ok(sample.title.length > 0);
+    assert.ok(sample.summary.length > 0);
+    assert.ok(sample.blocks.length >= 3, `too few blocks: ${sample.slug}`);
+    const first = sample.blocks[0];
+    assert.equal(first.type, "p", `first block must be the sample label: ${sample.slug}`);
+    assert.match(first.text, /Sample/, `sample not labeled: ${sample.slug}`);
+    assert.match(first.text, /SauceDemo/, `sample source not named: ${sample.slug}`);
+    for (const block of sample.blocks) {
+      assert.ok(
+        ["h", "p", "list", "table"].includes(block.type),
+        `unknown block type in ${sample.slug}: ${block.type}`
+      );
+      if (block.type === "table") {
+        for (const row of block.rows) {
+          assert.equal(row.length, block.head.length, `ragged table row in ${sample.slug}`);
+        }
+      }
+    }
+  }
+  const cases = content.samples.find((s) => s.slug === "test-cases");
+  const table = cases.blocks.find((b) => b.type === "table");
+  assert.ok(table && table.rows.length === 10, "test cases table must hold exactly 10 rows");
 });
 
 test("philosophy and target are present", () => {
@@ -71,18 +112,31 @@ test("philosophy and target are present", () => {
   assert.match(content.target, /individual contributor/);
 });
 
-test("CV download link uses the IndraKuswara_CV filename", () => {
+const sourceFiles = [
+  "../src/app/page.tsx",
+  "../src/app/layout.tsx",
+  "../src/app/samples/[slug]/page.tsx",
+].map((path) => readFileSync(new URL(path, import.meta.url), "utf8"));
+
+test("copy passes the No AI Slop filter", () => {
+  const all = JSON.stringify(content) + sourceFiles.join("\n");
+  assert.ok(!all.includes("—"), "em dash found in content or page source");
+  assert.ok(!all.includes("Not just"), "binary contrast found in content");
+});
+
+test("page is a clean document: CV link kept, mascot hero gone", () => {
   const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.match(page, /href="\/IndraKuswara_CV\.pdf"/);
   assert.ok(!page.includes("Indra_Kuswara_CV_ATS.pdf"), "old CV filename still linked");
+  assert.ok(!page.includes("mascot"), "mascot should not be on the clean document page");
   assert.ok(
     existsSync(new URL("../public/IndraKuswara_CV.pdf", import.meta.url)),
     "renamed CV PDF missing from public/"
   );
 });
 
-test("copy is English only — no Indonesian filler words", () => {
-  const all = JSON.stringify(content).toLowerCase();
+test("copy is English only, no Indonesian filler words", () => {
+  const all = (JSON.stringify(content) + sourceFiles.join("\n")).toLowerCase();
   for (const word of ["saya", "dengan", "yang", "dan ", "tahun", "pengalaman", "unduh"]) {
     assert.ok(!all.includes(word), `found Indonesian word: ${word}`);
   }

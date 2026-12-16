@@ -1,101 +1,118 @@
-import Image from "next/image";
 import content from "../content.json";
 
 export default function Home() {
   return (
     <main className="page">
-      <header className="topbar">
-        <span>{content.name}</span>
-        <nav aria-label="Main">
-          <a href="#projects">Projects</a>
+      <header>
+        <h1>{content.name}</h1>
+        <p className="role">
+          {content.role} | {content.location}
+        </p>
+        <p className="contact-line">
+          <a href={`mailto:${content.email}`}>Email</a>
+          {" · "}
+          <a href={content.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          {" · "}
+          <a href={content.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          {" · "}
+          <a href="/IndraKuswara_CV.pdf" download>
+            Download CV
+          </a>
+        </p>
+        <nav aria-label="Sections">
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
+          <a href="#skills">Tools &amp; Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#samples">Samples</a>
           <a href="#contact">Contact</a>
         </nav>
       </header>
 
-      <section className="hero">
-        <Image
-          src="/mascot.png"
-          alt="The Kind Inspector — a friendly bug holding a magnifying glass and a heart"
-          width={580}
-          height={710}
-          priority
-        />
-        <h1>
-          I find the bugs,
-          <br />
-          so your users don&apos;t have to.
-        </h1>
-        <p className="intro">{content.intro}</p>
-        <a className="btn btn-primary" href="#projects">
-          View my projects
-        </a>
-        <a className="btn btn-ghost" href="/IndraKuswara_CV.pdf" download>
-          Download CV
-        </a>
+      <section id="about">
+        <h2>About</h2>
+        <p>{content.about}</p>
+        <p className="philosophy">
+          &ldquo;{content.philosophy.quote}&rdquo; {content.philosophy.note}
+        </p>
+        <p>{content.target}</p>
       </section>
 
-      <section className="stats" aria-label="Key results">
-        {content.stats.map((s) => (
-          <div key={s.label} className={`stat stat-${s.color}`}>
-            <b>{s.value}</b>
-            {s.label}
-          </div>
-        ))}
-      </section>
-
-      <section className="board" id="projects" aria-label="Projects">
-        {content.projects.map((p) => (
-          <article key={p.title} className="card">
-            <span className="chip">{p.tag}</span>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-            <a href={p.url} target="_blank" rel="noreferrer">
-              {p.linkLabel}
-            </a>
+      <section id="experience">
+        <h2>Experience</h2>
+        {content.experience.map((job) => (
+          <article key={`${job.title}-${job.period}`} className="job">
+            <h3>
+              {job.title}, {job.company}{" "}
+              <span className="period">({job.period})</span>
+            </h3>
+            <ul>
+              {job.bullets.map((bullet) => (
+                <li key={bullet}>{bullet}</li>
+              ))}
+            </ul>
           </article>
         ))}
       </section>
 
-      <p className="skills">{content.skills.join(" · ")}</p>
+      <section id="skills">
+        <h2>Tools &amp; Skills</h2>
+        <h3>Tools</h3>
+        <p>{content.tools.join(" · ")}</p>
+        <h3>Technical Skills</h3>
+        <p>{content.techSkills.join(" · ")}</p>
+        <h3>Soft Skills</h3>
+        <p>{content.softSkills.join(" · ")}</p>
+      </section>
 
-      <h2 className="sec" id="experience">
-        Experience
-      </h2>
-      <section className="timeline">
-        {content.experience.map((e) => (
-          <article key={`${e.title}-${e.period}`} className="job">
-            <div className="job-main">
-              <b>
-                {e.title} — {e.company}
-              </b>
-              <span>{e.detail}</span>
-            </div>
-            <time>{e.period}</time>
+      <section id="projects">
+        <h2>Projects</h2>
+        {content.projects.map((project) => (
+          <article key={project.title} className="project">
+            <h3>{project.title}</h3>
+            <p>{project.body}</p>
+            <p>
+              <a href={project.url} target="_blank" rel="noreferrer">
+                {project.linkLabel}
+              </a>
+            </p>
           </article>
         ))}
       </section>
 
-      <blockquote className="philo">
-        &ldquo;{content.philosophy.quote}&rdquo;
-        <br />
-        <span>{content.philosophy.note}</span>
-      </blockquote>
+      <section id="samples">
+        <h2>Samples</h2>
+        <p>
+          Work samples based on the public SauceDemo demo application, showing
+          how I plan, write, and report testing.
+        </p>
+        <ul className="samples">
+          {content.samples.map((sample) => (
+            <li key={sample.slug}>
+              <a href={`/samples/${sample.slug}`}>{sample.title}</a>
+              <span>{sample.summary}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <footer id="contact">
-        <b>Let&apos;s talk</b>
-        <br />
-        <a href={`mailto:${content.email}`}>{content.email}</a>
-        {" · "}
-        <a href={content.linkedin} target="_blank" rel="noreferrer">
-          linkedin.com/in/indrakuswara
-        </a>
-        {" · "}
-        <a href={content.github} target="_blank" rel="noreferrer">
-          github.com/indrakuswara
-        </a>
-        <br />
-        <span className="target">{content.target}</span>
+        <h2>Contact</h2>
+        <p>
+          <a href={`mailto:${content.email}`}>{content.email}</a>
+          {" · "}
+          <a href={content.linkedin} target="_blank" rel="noreferrer">
+            linkedin.com/in/indrakuswara
+          </a>
+          {" · "}
+          <a href={content.github} target="_blank" rel="noreferrer">
+            github.com/indrakuswara
+          </a>
+        </p>
       </footer>
     </main>
   );
