@@ -164,9 +164,9 @@ test("all links are black and tab icon matches the clean design", () => {
 });
 
 test("work projects carry the approved Mokas entry, no period or job title", () => {
-  assert.equal(content.workProjects.length, 5);
+  assert.equal(content.workProjects.length, 6);
   const mokas = content.workProjects.find((p) => p.title === "Mokas (Motor Bekas)");
-  assert.equal(content.workProjects[4].title, "Mokas (Motor Bekas)", "oldest work project goes last");
+  assert.equal(content.workProjects[5].title, "Mokas (Motor Bekas)", "oldest work project goes last");
   assert.equal(mokas.title, "Mokas (Motor Bekas)");
   assert.equal(mokas.company, "PT Moladin Digital Indonesia");
   assert.ok(!("period" in mokas), "work projects show no period");
@@ -237,6 +237,21 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(narasiText, /ran manually on my local machine rather than in CI/);
   assert.match(narasi.tools, /Playwright, TypeScript, Gherkin, Postman, JMeter, MySQL, Google Analytics, Chrome DevTools/);
   assert.match(narasiText, /Tested APIs with Postman and JMeter/);
+
+  const promo = content.workProjects.find((p) => p.title === "Promotion");
+  assert.equal(content.workProjects[1].title, "Promotion", "big project sits second");
+  assert.equal(promo.company, "PT Advotics Teknologi Global");
+  assert.ok(!("period" in promo), "work projects show no period");
+  assert.ok(!("role" in promo), "work projects show no job title");
+  const promoText = promo.bullets.join(" ");
+  assert.match(promoText, /tiering, apply to order/);
+  assert.match(promoText, /gift with purchase/);
+  assert.match(promoText, /multiplication of minimum quantity versus apply only to minimum quantity/);
+  assert.match(promoText, /calculated expected results for combined promotions by hand/);
+  assert.match(promoText, /rounding configuration closed the calculation gap/);
+  assert.match(promoText, /like contract testing but for calculations/);
+  assert.match(promoText, /over 150 bugs found/);
+  assert.match(promo.tools, /Postman/);
   assert.match(narasiText, /Inspected network requests in browser DevTools/);
   assert.match(suiteText, /Fleet included in the DMS package at the time/);
 });
