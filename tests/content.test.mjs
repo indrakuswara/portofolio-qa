@@ -235,7 +235,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(narasiText, /ads implementation, page indexing, and scrolling/);
   assert.match(narasiText, /Jakarta regional election/);
   assert.match(narasiText, /ran manually on my local machine rather than in CI/);
-  assert.match(narasi.tools, /Playwright, TypeScript, Gherkin/);
+  assert.match(narasi.tools, /Playwright, TypeScript, Gherkin, MySQL, Google Analytics, Chrome DevTools/);
+  assert.match(narasiText, /Inspected network requests in browser DevTools/);
   assert.match(suiteText, /Fleet included in the DMS package at the time/);
 });
 
