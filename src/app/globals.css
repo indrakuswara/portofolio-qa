@@ -225,3 +225,16 @@ th {
     font-size: 2rem;
   }
 }
+
+.case-video {
+  width: 100%;
+  border-radius: 8px;
+  margin: 24px 0 8px;
+}
+
+.case-shot {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  margin-top: 8px;
+}

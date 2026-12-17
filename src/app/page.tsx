@@ -103,6 +103,12 @@ export default function Home() {
               <a href={project.url} target="_blank" rel="noreferrer">
                 {project.linkLabel}
               </a>
+              {"caseStudy" in project && project.caseStudy ? (
+                <>
+                  {" · "}
+                  <a href={project.caseStudy}>Read the case study</a>
+                </>
+              ) : null}
             </p>
           </article>
         ))}
