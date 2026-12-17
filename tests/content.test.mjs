@@ -104,7 +104,7 @@ test("samples showcase four QA artifacts", () => {
     const first = sample.blocks[0];
     assert.equal(first.type, "p", `first block must be the sample label: ${sample.slug}`);
     assert.match(first.text, /Sample/, `sample not labeled: ${sample.slug}`);
-    assert.match(first.text, /SauceDemo/, `sample source not named: ${sample.slug}`);
+    assert.match(first.text, /UjiCatat/, `sample source not named: ${sample.slug}`);
     for (const block of sample.blocks) {
       assert.ok(
         ["h", "p", "list", "table"].includes(block.type),
@@ -117,6 +117,7 @@ test("samples showcase four QA artifacts", () => {
       }
     }
   }
+  assert.ok(!JSON.stringify(content.samples).includes("SauceDemo"), "samples must use UjiCatat, not SauceDemo");
   const cases = content.samples.find((s) => s.slug === "test-cases");
   const table = cases.blocks.find((b) => b.type === "table");
   assert.ok(table && table.rows.length === 10, "test cases table must hold exactly 10 rows");

@@ -119,8 +119,8 @@ export default function Home() {
       <section id="samples">
         <h2>Samples</h2>
         <p>
-          Work samples based on the public SauceDemo demo application, showing
-          how I plan, write, and report testing.
+          Work samples based on UjiCatat, my own live test case recording
+          app, showing how I plan, write, and report testing.
         </p>
         <ul className="samples">
           {content.samples.map((sample) => (
