@@ -56,9 +56,10 @@ test("tools and skills sections are populated", () => {
 });
 
 test("projects carry the verified numbers, without investigation tags", () => {
-  assert.equal(content.projects.length, 4);
-  const [deploy, pact, api, sauce] = content.projects;
+  assert.equal(content.projects.length, 5);
+  const [ujicatat, deploy, pact, api, sauce] = content.projects;
   assert.deepEqual(content.projects.map((p) => p.title), [
+    "UjiCatat",
     "Deploy Validation Automation",
     "Contract Testing with Pact",
     "API Testing + k6 Performance",
@@ -79,6 +80,9 @@ test("projects carry the verified numbers, without investigation tags", () => {
   assert.match(pact.body, /2 interactions/);
   assert.match(pact.body, /contract verification passing in about/);
   assert.match(pact.body, /2\.4 seconds/);
+  assert.equal(ujicatat.url, "https://ujicatat.vercel.app");
+  assert.match(ujicatat.body, /recording and running test cases/);
+  assert.match(ujicatat.tools, /Next\.js, TypeScript, PostgreSQL/);
   assert.match(deploy.tools, /Playwright, TypeScript, GitHub Actions/);
   assert.match(pact.tools, /Pact, TypeScript/);
   assert.match(api.tools, /TypeScript, Zod, k6/);
