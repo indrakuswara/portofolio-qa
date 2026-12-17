@@ -52,6 +52,8 @@ test("tools and skills sections are populated", () => {
   );
   assert.ok(content.techSkills.some((s) => /TypeScript/.test(s)));
   assert.ok(content.techSkills.some((s) => /contract testing/i.test(s)));
+  assert.ok(content.techSkills.some((s) => /AI-assisted development/.test(s)));
+  assert.ok(content.techSkills.some((s) => /Prompt engineering/.test(s)));
   assert.ok(content.softSkills.length >= 3);
 });
 

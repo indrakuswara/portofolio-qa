@@ -456,7 +456,9 @@
   "Test planning and reporting",
   "Bug triage and root cause analysis",
   "Manual and exploratory testing",
-  "Cross-device testing (Android, iOS, Web)"
+  "Cross-device testing (Android, iOS, Web)",
+  "AI-assisted development",
+  "Prompt engineering and AI output verification"
  ],
  "tools": [
   "Playwright",
