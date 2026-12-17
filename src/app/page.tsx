@@ -100,14 +100,16 @@ export default function Home() {
             <p>{rich(project.body)}</p>
             <p className="tools-line">Tools: {project.tools}</p>
             <p>
-              <a href={project.url} target="_blank" rel="noreferrer">
-                {project.linkLabel}
-              </a>
+              {"url" in project && project.url ? (
+                <a href={project.url} target="_blank" rel="noreferrer">
+                  {project.linkLabel}
+                </a>
+              ) : null}
+              {"url" in project && project.url && "caseStudy" in project && project.caseStudy
+                ? " · "
+                : null}
               {"caseStudy" in project && project.caseStudy ? (
-                <>
-                  {" · "}
-                  <a href={project.caseStudy}>Read the case study</a>
-                </>
+                <a href={project.caseStudy}>Read the case study</a>
               ) : null}
             </p>
           </article>
