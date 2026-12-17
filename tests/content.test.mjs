@@ -294,3 +294,37 @@ test("copy is English only, no Indonesian filler words", () => {
     assert.ok(!all.includes(word), `found Indonesian word: ${word}`);
   }
 });
+
+test("ujicatat page uses v2 promo, dedicated OG, and no private automation report", () => {
+  const pageSrc = readFileSync(
+    new URL("../src/app/ujicatat/page.tsx", import.meta.url),
+    "utf8"
+  );
+  assert.match(pageSrc, /poster="\/ujicatat\/poster-v2\.jpg"/);
+  assert.match(pageSrc, /src="\/ujicatat\/ujicatat-promo-v2\.mp4"/);
+  assert.match(pageSrc, /openGraph:/);
+  assert.match(pageSrc, /\/ujicatat\/og-preview\.jpg/);
+  assert.match(pageSrc, /twitter:/);
+  assert.doesNotMatch(pageSrc, /automation report|automation control room|Every deploy, validated/i);
+  for (const asset of [
+    "../public/ujicatat/ujicatat-promo-v2.mp4",
+    "../public/ujicatat/poster-v2.jpg",
+    "../public/ujicatat/og-preview.jpg",
+    "../public/ujicatat/library-v2.jpg",
+    "../public/ujicatat/editor-v2.jpg",
+    "../public/ujicatat/suite-v2.jpg",
+    "../public/ujicatat/run-v2.jpg",
+    "../public/ujicatat/share-v2.jpg",
+    "../public/ujicatat/pdf-v2.jpg",
+  ]) {
+    assert.ok(existsSync(new URL(asset, import.meta.url)), `missing asset: ${asset}`);
+  }
+  for (const stale of [
+    "../public/ujicatat/ujicatat-promo.mp4",
+    "../public/ujicatat/poster.png",
+    "../public/ujicatat/automation.jpg",
+    "../public/ujicatat/pdf.jpg",
+  ]) {
+    assert.ok(!existsSync(new URL(stale, import.meta.url)), `stale asset remains: ${stale}`);
+  }
+});
