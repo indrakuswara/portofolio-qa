@@ -82,6 +82,7 @@ test("projects carry the verified numbers, without investigation tags", () => {
   assert.match(pact.body, /2\.4 seconds/);
   assert.equal(ujicatat.url, "https://ujicatat.vercel.app");
   assert.match(ujicatat.body, /recording and running test cases/);
+  assert.doesNotMatch(ujicatat.body, /automation|smoke|every deploy/i);
   assert.match(ujicatat.tools, /Next\.js, TypeScript, PostgreSQL/);
   assert.match(deploy.tools, /Playwright, TypeScript, GitHub Actions/);
   assert.match(pact.tools, /Pact, TypeScript/);
