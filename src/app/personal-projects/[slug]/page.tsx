@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import content from "../../../content.json";
 import { rich } from "../../../lib/rich";
 import { Nav } from "../../../lib/nav";
+import { EvidenceImage } from "../../../lib/evidence-image";
 
 export function generateStaticParams() {
   return content.projects.map((project) => ({ slug: project.slug }));
@@ -90,16 +91,11 @@ export default async function PersonalProjectDetail({
           <h2 className="project-h">{section.title}</h2>
           <p>{rich(section.body)}</p>
           {"img" in section && section.img ? (
-            <figure className="evidence">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                className="case-shot"
-                src={section.img}
-                alt={section.alt}
-                loading="lazy"
-              />
-              <figcaption>{section.caption}</figcaption>
-            </figure>
+            <EvidenceImage
+              src={section.img}
+              alt={section.alt}
+              caption={section.caption}
+            />
           ) : null}
         </section>
       ))}

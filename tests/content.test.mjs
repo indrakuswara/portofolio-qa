@@ -362,3 +362,19 @@ test("every page carries the shared navbar", () => {
     assert.ok(nav.includes(`href="${href}"`), `nav link missing: ${href}`);
   }
 });
+
+test("personal project evidence images open in a popup", () => {
+  const detail = readFileSync(
+    new URL("../src/app/personal-projects/[slug]/page.tsx", import.meta.url),
+    "utf8"
+  );
+  assert.match(detail, /<EvidenceImage/, "detail page uses popup evidence image");
+  const comp = readFileSync(
+    new URL("../src/lib/evidence-image.tsx", import.meta.url),
+    "utf8"
+  );
+  assert.match(comp, /"use client"/);
+  assert.match(comp, /<dialog/);
+  assert.match(comp, /showModal/);
+  assert.match(comp, /aria-label/);
+});
