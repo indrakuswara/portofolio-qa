@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import content from "../../content.json";
+import { Nav } from "../../lib/nav";
 
 export const metadata: Metadata = {
   title: "Personal Projects | Indra Kuswara",
@@ -21,6 +22,7 @@ export default function PersonalProjects() {
           products, real test suites, and evidence you can check. Open one
           for the story and the proof.
         </p>
+        <Nav />
       </header>
 
       <section>

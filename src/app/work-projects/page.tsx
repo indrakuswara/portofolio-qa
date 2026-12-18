@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import content from "../../content.json";
+import { Nav } from "../../lib/nav";
 import { rich } from "../../lib/rich";
 
 export const metadata: Metadata = {
@@ -21,6 +22,7 @@ export default function WorkProjects() {
           The work behind the job titles: what I tested, how I tested it, and
           what came out of it. Newest first.
         </p>
+        <Nav />
       </header>
 
       {content.workProjects.map((project) => (

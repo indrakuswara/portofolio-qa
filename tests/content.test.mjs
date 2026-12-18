@@ -197,8 +197,9 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.ok(!page.includes("<h2>Work Projects</h2>"), "work projects moved off homepage");
   assert.ok(!page.includes("<h2>Personal Projects</h2>"), "personal projects moved off homepage");
-  assert.match(page, /href="\/work-projects"/, "nav links to work projects page");
-  assert.match(page, /href="\/personal-projects"/, "nav links to personal projects page");
+  const nav = readFileSync(new URL("../src/lib/nav.tsx", import.meta.url), "utf8");
+  assert.match(nav, /href="\/work-projects"/, "nav links to work projects page");
+  assert.match(nav, /href="\/personal-projects"/, "nav links to personal projects page");
   const workPage = readFileSync(new URL("../src/app/work-projects/page.tsx", import.meta.url), "utf8");
   assert.match(workPage, /<h1>Work Projects<\/h1>/);
   assert.match(workPage, /content\.workProjects\.map/);
@@ -342,4 +343,22 @@ test("personal project pages: list, details with evidence, no video", () => {
     existsSync(new URL("../public/ujicatat/og-preview.jpg", import.meta.url)),
     "ujicatat og preview missing"
   );
+});
+
+test("every page carries the shared navbar", () => {
+  const pages = [
+    "../src/app/page.tsx",
+    "../src/app/work-projects/page.tsx",
+    "../src/app/personal-projects/page.tsx",
+    "../src/app/personal-projects/[slug]/page.tsx",
+    "../src/app/samples/[slug]/page.tsx",
+  ];
+  for (const path of pages) {
+    const src = readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.match(src, /<Nav \/>/, `navbar missing: ${path}`);
+  }
+  const nav = readFileSync(new URL("../src/lib/nav.tsx", import.meta.url), "utf8");
+  for (const href of ["/#about", "/#experience", "/#skills", "/work-projects", "/personal-projects", "/#samples", "/#contact"]) {
+    assert.ok(nav.includes(`href="${href}"`), `nav link missing: ${href}`);
+  }
 });

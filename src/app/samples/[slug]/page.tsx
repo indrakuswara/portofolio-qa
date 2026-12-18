@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Nav } from "../../../lib/nav";
 import { notFound } from "next/navigation";
 import content from "../../../content.json";
 
@@ -45,6 +46,7 @@ export default async function SamplePage({
       <header>
         <h1>{sample.title}</h1>
         <p className="sample-note">{sample.summary}</p>
+        <Nav />
       </header>
       {(sample.blocks as Block[]).map((block, i) => {
         if (block.type === "h")

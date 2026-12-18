@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import content from "../../../content.json";
 import { rich } from "../../../lib/rich";
+import { Nav } from "../../../lib/nav";
 
 export function generateStaticParams() {
   return content.projects.map((project) => ({ slug: project.slug }));
@@ -81,6 +82,7 @@ export default async function PersonalProjectDetail({
             </a>
           </p>
         ) : null}
+        <Nav />
       </header>
 
       {project.sections.map((section) => (

@@ -1,5 +1,6 @@
 import content from "../content.json";
 import { rich } from "../lib/rich";
+import { Nav } from "../lib/nav";
 
 export default function Home() {
   return (
@@ -24,15 +25,7 @@ export default function Home() {
             Download CV
           </a>
         </p>
-        <nav aria-label="Sections">
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Tools &amp; Skills</a>
-          <a href="/work-projects">Work Projects</a>
-          <a href="/personal-projects">Personal Projects</a>
-          <a href="#samples">Samples</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <Nav />
       </header>
 
       <section id="about">
