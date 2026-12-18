@@ -305,7 +305,7 @@ test("copy is English only, no Indonesian filler words", () => {
   }
 });
 
-test("personal project pages: list, details with evidence, no video", () => {
+test("personal project pages: list, details with evidence, video only on UjiCatat", () => {
   const slugs = ["ujicatat", "deploy-validation", "contract-testing-pact", "api-testing-k6", "saucedemo-e2e"];
   assert.deepEqual(content.projects.map((p) => p.slug), slugs, "personal project slugs in order");
   for (const project of content.projects) {
@@ -328,14 +328,14 @@ test("personal project pages: list, details with evidence, no video", () => {
     new URL("../src/app/personal-projects/[slug]/page.tsx", import.meta.url),
     "utf8"
   );
-  assert.ok(!detailPage.includes("<video"), "no video on personal project detail pages");
+  assert.match(detailPage, /slug === "ujicatat" \? \(\s*<video/, "video only on UjiCatat detail");
   assert.match(detailPage, /generateStaticParams/);
   const worker = readFileSync(new URL("../worker.js", import.meta.url), "utf8");
   assert.match(worker, /"\/ujicatat"/, "old ujicatat route handled");
   assert.match(worker, /\/personal-projects\/ujicatat/, "old ujicatat route redirects to canonical detail");
   assert.ok(
-    !existsSync(new URL("../public/ujicatat/ujicatat-promo-v2.mp4", import.meta.url)),
-    "promo video must not be published"
+    existsSync(new URL("../public/ujicatat/ujicatat-promo-v2.mp4", import.meta.url)),
+    "ujicatat promo video published"
   );
   const allDetail = JSON.stringify(content.projects);
   assert.doesNotMatch(allDetail, /automation control room|Every deploy, validated/i);

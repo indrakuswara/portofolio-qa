@@ -84,6 +84,15 @@ export default async function PersonalProjectDetail({
           </p>
         ) : null}
         <Nav />
+        {slug === "ujicatat" ? (
+          <video
+            className="case-video"
+            controls
+            preload="none"
+            poster="/ujicatat/poster-v2.jpg"
+            src="/ujicatat/ujicatat-promo-v2.mp4"
+          />
+        ) : null}
       </header>
 
       {project.sections.map((section) => (
