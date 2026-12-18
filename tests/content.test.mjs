@@ -195,8 +195,13 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(text, /Result: the new product shipped/);
   assert.match(mokas.tools, /Jira/);
   const page = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
-  assert.match(page, /<h2>Work Projects<\/h2>/);
-  assert.match(page, /<h2>Personal Projects<\/h2>/);
+  assert.ok(!page.includes("<h2>Work Projects</h2>"), "work projects moved off homepage");
+  assert.ok(!page.includes("<h2>Personal Projects</h2>"), "personal projects moved off homepage");
+  assert.match(page, /href="\/work-projects"/, "nav links to work projects page");
+  assert.match(page, /href="\/personal-projects"/, "nav links to personal projects page");
+  const workPage = readFileSync(new URL("../src/app/work-projects/page.tsx", import.meta.url), "utf8");
+  assert.match(workPage, /<h1>Work Projects<\/h1>/);
+  assert.match(workPage, /content\.workProjects\.map/);
 
   const tracking = content.workProjects.find((p) => p.title === "Real-Time Location Tracking");
   assert.equal(tracking.title, "Real-Time Location Tracking");
@@ -285,8 +290,8 @@ test("work projects carry the approved Mokas entry, no period or job title", () 
   assert.match(JSON.stringify(content.experience), /web, Android, and iOS/, "iOS evidence at Advotics");
   assert.match(narasiText, /web, Android, and iOS/, "iOS evidence at Narasi");
   assert.match(promoText, /\*\*over 150 bugs found\*\*/, "key numbers carry bold markers");
-  const pageSrc = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
-  assert.match(pageSrc, /<strong/, "page renders bold markers as strong");
+  const richSrc = readFileSync(new URL("../src/lib/rich.tsx", import.meta.url), "utf8");
+  assert.match(richSrc, /<strong/, "rich helper renders bold markers as strong");
   assert.match(promo.tools, /Postman/);
   assert.match(narasiText, /Inspected network requests in browser DevTools/);
   assert.match(suiteText, /Fleet included in the DMS package at the time/);
@@ -299,36 +304,42 @@ test("copy is English only, no Indonesian filler words", () => {
   }
 });
 
-test("ujicatat page uses v2 promo, dedicated OG, and no private automation report", () => {
-  const pageSrc = readFileSync(
-    new URL("../src/app/ujicatat/page.tsx", import.meta.url),
+test("personal project pages: list, details with evidence, no video", () => {
+  const slugs = ["ujicatat", "deploy-validation", "contract-testing-pact", "api-testing-k6", "saucedemo-e2e"];
+  assert.deepEqual(content.projects.map((p) => p.slug), slugs, "personal project slugs in order");
+  for (const project of content.projects) {
+    assert.ok(project.summary.length > 0, `summary missing: ${project.slug}`);
+    assert.ok(Array.isArray(project.sections) && project.sections.length >= 2, `detail sections missing: ${project.slug}`);
+    const shots = project.sections.filter((sec) => sec.img);
+    assert.ok(shots.length >= 1, `evidence image missing: ${project.slug}`);
+    for (const sec of shots) {
+      assert.ok(sec.alt.length > 0 && sec.caption.length > 0, `alt/caption missing: ${project.slug}`);
+      assert.ok(
+        existsSync(new URL(`../public${sec.img}`, import.meta.url)),
+        `evidence image missing from public/: ${sec.img}`
+      );
+    }
+  }
+  const listPage = readFileSync(new URL("../src/app/personal-projects/page.tsx", import.meta.url), "utf8");
+  assert.match(listPage, /<h1>Personal Projects<\/h1>/);
+  assert.match(listPage, /content\.projects\.map/);
+  const detailPage = readFileSync(
+    new URL("../src/app/personal-projects/[slug]/page.tsx", import.meta.url),
     "utf8"
   );
-  assert.match(pageSrc, /poster="\/ujicatat\/poster-v2\.jpg"/);
-  assert.match(pageSrc, /src="\/ujicatat\/ujicatat-promo-v2\.mp4"/);
-  assert.match(pageSrc, /openGraph:/);
-  assert.match(pageSrc, /\/ujicatat\/og-preview\.jpg/);
-  assert.match(pageSrc, /twitter:/);
-  assert.doesNotMatch(pageSrc, /automation report|automation control room|Every deploy, validated/i);
-  for (const asset of [
-    "../public/ujicatat/ujicatat-promo-v2.mp4",
-    "../public/ujicatat/poster-v2.jpg",
-    "../public/ujicatat/og-preview.jpg",
-    "../public/ujicatat/library-v2.jpg",
-    "../public/ujicatat/editor-v2.jpg",
-    "../public/ujicatat/suite-v2.jpg",
-    "../public/ujicatat/run-v2.jpg",
-    "../public/ujicatat/share-v2.jpg",
-    "../public/ujicatat/pdf-v2.jpg",
-  ]) {
-    assert.ok(existsSync(new URL(asset, import.meta.url)), `missing asset: ${asset}`);
-  }
-  for (const stale of [
-    "../public/ujicatat/ujicatat-promo.mp4",
-    "../public/ujicatat/poster.png",
-    "../public/ujicatat/automation.jpg",
-    "../public/ujicatat/pdf.jpg",
-  ]) {
-    assert.ok(!existsSync(new URL(stale, import.meta.url)), `stale asset remains: ${stale}`);
-  }
+  assert.ok(!detailPage.includes("<video"), "no video on personal project detail pages");
+  assert.match(detailPage, /generateStaticParams/);
+  const worker = readFileSync(new URL("../worker.js", import.meta.url), "utf8");
+  assert.match(worker, /"\/ujicatat"/, "old ujicatat route handled");
+  assert.match(worker, /\/personal-projects\/ujicatat/, "old ujicatat route redirects to canonical detail");
+  assert.ok(
+    !existsSync(new URL("../public/ujicatat/ujicatat-promo-v2.mp4", import.meta.url)),
+    "promo video must not be published"
+  );
+  const allDetail = JSON.stringify(content.projects);
+  assert.doesNotMatch(allDetail, /automation control room|Every deploy, validated/i);
+  assert.ok(
+    existsSync(new URL("../public/ujicatat/og-preview.jpg", import.meta.url)),
+    "ujicatat og preview missing"
+  );
 });

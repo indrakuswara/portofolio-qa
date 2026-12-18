@@ -65,37 +65,162 @@
  "projects": [
   {
    "body": "My own web app for recording and running test cases, built to replace the spreadsheets I used every day. Projects and modules, quick capture that saves drafts as you type, a completeness meter that marks cases Ready, suite building, run execution with screenshot evidence, public share links, and PDF export. Signed in with GitHub, so the whole library lives in one place instead of a spreadsheet.",
-   "caseStudy": "/ujicatat",
    "title": "UjiCatat",
-   "tools": "Next.js, TypeScript, PostgreSQL, Vercel Blob, Playwright"
+   "tools": "Next.js, TypeScript, PostgreSQL, Vercel Blob, Playwright",
+   "slug": "ujicatat",
+   "summary": "My own live web app for recording and running test cases, built to replace the spreadsheets I used every day.",
+   "tagline": "Test cases, suites, runs, evidence. One home.",
+   "sections": [
+    {
+     "title": "Capture it in seconds",
+     "body": "I write test cases every day, and spreadsheets were where they went to get lost. UjiCatat starts with a library organized by project and module, and quick capture: type a title, hit Enter, and the draft is saved. No form to fill in before the idea escapes.",
+     "img": "/ujicatat/library-v2.jpg",
+     "alt": "UjiCatat test case library with quick capture",
+     "caption": "The library: projects, modules, and quick capture at the top."
+    },
+    {
+     "title": "Fill it in until it is Ready",
+     "body": "The detail editor holds steps, test data, and expected results, with a completeness meter that only marks a case Ready when it is actually complete. Autosave runs the whole time, so nothing depends on remembering to press save.",
+     "img": "/ujicatat/editor-v2.jpg",
+     "alt": "UjiCatat detail editor with completeness meter at 100 percent",
+     "caption": "The detail editor, completeness meter at 100 percent."
+    },
+    {
+     "title": "Build the suite, reuse the cases",
+     "body": "Cases are picked into suites like Pilot regression and ordered once, then reused every run. No copies, no drifting duplicates of the same case in five files.",
+     "img": "/ujicatat/suite-v2.jpg",
+     "alt": "UjiCatat suite builder with the Pilot regression suite",
+     "caption": "The Pilot regression suite, built from ready cases."
+    },
+    {
+     "title": "Run it, mark it, prove it",
+     "body": "A run walks the suite case by case: mark the result, attach screenshot evidence, and lock it in. Evidence images open in a popup viewer, in the run and on the public share page.",
+     "img": "/ujicatat/run-v2.jpg",
+     "alt": "UjiCatat test run with results and screenshot evidence",
+     "caption": "A finished run with results and screenshot evidence."
+    },
+    {
+     "title": "Send a link, no login needed",
+     "body": "Finished runs can be shared as a read-only public link, frozen with their results and evidence. Stakeholders see exactly what was tested without an account, and the link can be revoked any time.",
+     "img": "/ujicatat/share-v2.jpg",
+     "alt": "UjiCatat public share page for a finished run",
+     "caption": "The public share page, readable without an account."
+    },
+    {
+     "title": "A report worth attaching",
+     "body": "One click exports a PDF evidence report: honest summary up front, full case detail and screenshots inside. It is the document I attach when someone asks what was actually tested.",
+     "img": "/ujicatat/pdf-v2.jpg",
+     "alt": "UjiCatat PDF evidence report",
+     "caption": "The PDF evidence report, ready to attach."
+    },
+    {
+     "title": "Stack",
+     "body": "Next.js and TypeScript, PostgreSQL on Neon, Vercel Blob for evidence images, GitHub OAuth for sign-in, deployed on Vercel. It is live, I sign in with GitHub, and a pilot project inside it shows the whole flow end to end."
+    }
+   ]
   },
   {
    "body": "Post-deploy smoke validation for a live Next.js site on Vercel. Every successful production deploy triggers the Playwright + TypeScript suite automatically. It runs **full CRUD against production** with uniquely-marked test data, published briefly, then deleted in the same run, and posts a per-test report with a screenshot for every test to a hidden owner page. Verified run (Dec 2026): **48 passed, 0 failed**, with 22 local-environment tests skipped in production by design, and **63 screenshots** uploaded.",
    "linkLabel": "github.com/indrakuswara/perpustakaan-shalawat",
    "title": "Deploy Validation Automation",
    "tools": "Playwright, TypeScript, GitHub Actions",
-   "url": "https://github.com/indrakuswara/perpustakaan-shalawat"
+   "url": "https://github.com/indrakuswara/perpustakaan-shalawat",
+   "slug": "deploy-validation",
+   "summary": "Post-deploy Playwright smoke validation against production, with full CRUD on uniquely marked test data and a screenshot for every test.",
+   "tagline": "Every production deploy, validated against production itself.",
+   "sections": [
+    {
+     "title": "The problem",
+     "body": "A deploy that builds green can still break the live site. For Perpustakaan Shalawat, my live Next.js site on Vercel, I wanted proof after every successful production deploy, not hope. The suite runs **full CRUD against production** with uniquely-marked test data, published briefly, then deleted in the same run, so validation is real and cleanup is guaranteed."
+    },
+    {
+     "title": "The evidence",
+     "body": "Verified run (Dec 2026): **48 passed, 0 failed**, with 22 local-environment tests skipped in production by design, and **63 screenshots** uploaded. Every run posts a per-test report with a screenshot for every test to a hidden owner page, so a failure comes with its own proof.",
+     "img": "/personal-projects/deploy-validation/run-summary.jpg",
+     "alt": "Production smoke run summary: 48 passed, 0 failed, 22 skipped by design, 63 screenshots",
+     "caption": "The 7 December 2026 production smoke run, from the GitHub Actions run report."
+    },
+    {
+     "title": "Why it matters",
+     "body": "This is the same discipline I ask for at work, applied to my own product: validate in the environment users actually touch, isolate the test data, clean up after yourself, and keep the evidence where it can be checked later."
+    }
+   ]
   },
   {
    "body": "Consumer-driven contract testing in TypeScript with Pact. The ReaderWeb consumer contract (**2 interactions**) is verified against a public read-only article endpoint on the live Perpustakaan Shalawat site, added specifically so the contract can be replayed against production. Provider verification runs inside the post-deploy smoke workflow on every successful production deployment, and its result is posted into the same hidden owner report row as the Playwright suite. Verified in the Dec 2026 production smoke run: contract verification passing in about **2.4 seconds**.",
    "linkLabel": "github.com/indrakuswara/contract-testing-pact",
    "title": "Contract Testing with Pact",
    "tools": "Pact, TypeScript",
-   "url": "https://github.com/indrakuswara/contract-testing-pact"
+   "url": "https://github.com/indrakuswara/contract-testing-pact",
+   "slug": "contract-testing-pact",
+   "summary": "Consumer-driven contract testing with Pact: a 2-interaction ReaderWeb contract verified against the live site in about 2.4 seconds.",
+   "tagline": "The contract between consumer and provider, replayed against production.",
+   "sections": [
+    {
+     "title": "The problem",
+     "body": "API consumers break when providers change response shapes, and the breakage is usually found by users. Contract testing flips that: the consumer writes down exactly what it depends on, and the provider proves it still holds. I built this around Perpustakaan Shalawat, adding a public read-only article endpoint specifically so the contract can be replayed against production."
+    },
+    {
+     "title": "The evidence",
+     "body": "The ReaderWeb consumer contract (**2 interactions**) covers a published article returning 200 with a matcher-checked body, and an unknown slug returning 404. Provider verification runs inside the post-deploy smoke workflow on every successful production deployment. Verified in the Dec 2026 production smoke run: contract verification passing in about **2.4 seconds**.",
+     "img": "/personal-projects/contract-testing-pact/verification.jpg",
+     "alt": "Pact consumer test and provider verification output, both passing",
+     "caption": "Consumer test and provider verification, run from the repository on 18 December 2026."
+    },
+    {
+     "title": "Why it matters",
+     "body": "Contract tests catch integration breakage in seconds, without standing up both systems. It is the cheapest layer of the test pyramid that still tests a real boundary."
+    }
+   ]
   },
   {
    "body": "**28 functional API tests** with Zod response-schema validation, plus **5 performance scenarios** (smoke, load, spike, soak, stress). Load tests are guarded so they never hit the public demo API.",
    "linkLabel": "github.com/indrakuswara/api-testing-k6",
    "title": "API Testing + k6 Performance",
    "tools": "TypeScript, Zod, k6",
-   "url": "https://github.com/indrakuswara/api-testing-k6"
+   "url": "https://github.com/indrakuswara/api-testing-k6",
+   "slug": "api-testing-k6",
+   "summary": "28 functional API tests with Zod schema validation, plus 5 guarded k6 performance scenarios.",
+   "tagline": "Functional correctness first, then performance under five kinds of pressure.",
+   "sections": [
+    {
+     "title": "Functional: shape is part of the contract",
+     "body": "**28 functional API tests** cover the full object lifecycle: GET, POST, PUT, PATCH, DELETE, end-to-end flows, and contract checks like content type and method handling. Successful responses are validated against Zod schemas, so a field changing type or disappearing fails the suite instead of passing silently.",
+     "img": "/personal-projects/api-testing-k6/test-inventory.jpg",
+     "alt": "Inventory of the 28 API tests grouped by area",
+     "caption": "The 28-test inventory, grouped by area, from the repository."
+    },
+    {
+     "title": "Performance: five questions, five scenarios",
+     "body": "**5 performance scenarios** (smoke, load, spike, soak, stress) each answer a different question, from does it work at all to where exactly does it break. Load tests are guarded so they never hit the public demo API, because performance testing someone else's service without permission is not testing, it is abuse.",
+     "img": "/personal-projects/api-testing-k6/k6-scenarios.jpg",
+     "alt": "The five k6 scenarios: smoke, load, spike, soak, stress",
+     "caption": "The five k6 scenarios and what each one proves."
+    }
+   ]
   },
   {
    "body": "**78 test cases**, **233 assertions**. A Playwright + TypeScript framework built on the Page Object Model, running across **3 browsers** (Chromium, Firefox, WebKit), with HTML reports delivered automatically on every CI run via GitHub Actions.",
    "linkLabel": "github.com/indrakuswara/saucedemo-automation",
    "title": "SauceDemo E2E Automation",
    "tools": "Playwright, TypeScript, GitHub Actions",
-   "url": "https://github.com/indrakuswara/saucedemo-automation"
+   "url": "https://github.com/indrakuswara/saucedemo-automation",
+   "slug": "saucedemo-e2e",
+   "summary": "Playwright and TypeScript E2E framework on the Page Object Model: 78 test cases, 233 assertions, 3 browsers, HTML reports in CI.",
+   "tagline": "A Page Object Model framework that runs the same suite on three browsers.",
+   "sections": [
+    {
+     "title": "The framework",
+     "body": "**78 test cases** and **233 assertions** over the SauceDemo store flows: login, inventory, cart, and checkout. The framework is Playwright with TypeScript, built on the Page Object Model so selectors and flows live in one place and tests read like the behavior they verify."
+    },
+    {
+     "title": "The evidence",
+     "body": "The suite runs across **3 browsers** (Chromium, Firefox, WebKit), with HTML reports delivered automatically on every CI run via GitHub Actions. A green run means the same behavior held in three rendering engines, not one.",
+     "img": "/personal-projects/saucedemo-e2e/ci-run.jpg",
+     "alt": "GitHub Actions Playwright run summary: 78 test cases, 233 assertions, 3 browsers, success",
+     "caption": "A green CI run from 24 August 2026, from the GitHub Actions run report."
+    }
+   ]
   }
  ],
  "role": "QA Engineer",

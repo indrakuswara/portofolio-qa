@@ -1,11 +1,5 @@
 import content from "../content.json";
-
-// Renders **bold** markers from content.json as <strong>.
-function rich(text: string) {
-  return text.split(/\*\*(.+?)\*\*/g).map((part, i) =>
-    i % 2 === 1 ? <strong key={i}>{part}</strong> : part,
-  );
-}
+import { rich } from "../lib/rich";
 
 export default function Home() {
   return (
@@ -34,8 +28,8 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
           <a href="#skills">Tools &amp; Skills</a>
-          <a href="#work-projects">Work Projects</a>
-          <a href="#projects">Personal Projects</a>
+          <a href="/work-projects">Work Projects</a>
+          <a href="/personal-projects">Personal Projects</a>
           <a href="#samples">Samples</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -74,46 +68,6 @@ export default function Home() {
         <p>{content.techSkills.join(" · ")}</p>
         <h3>Soft Skills</h3>
         <p>{content.softSkills.join(" · ")}</p>
-      </section>
-
-      <section id="work-projects">
-        <h2>Work Projects</h2>
-        {content.workProjects.map((project) => (
-          <article key={project.title} className="work-project">
-            <h3>{project.title}</h3>
-            <p className="company">{project.company}</p>
-            <ul>
-              {project.bullets.map((bullet) => (
-                <li key={bullet}>{rich(bullet)}</li>
-              ))}
-            </ul>
-            <p className="tools-line">Tools: {project.tools}</p>
-          </article>
-        ))}
-      </section>
-
-      <section id="projects">
-        <h2>Personal Projects</h2>
-        {content.projects.map((project) => (
-          <article key={project.title} className="project">
-            <h3>{project.title}</h3>
-            <p>{rich(project.body)}</p>
-            <p className="tools-line">Tools: {project.tools}</p>
-            <p>
-              {"url" in project && project.url ? (
-                <a href={project.url} target="_blank" rel="noreferrer">
-                  {project.linkLabel}
-                </a>
-              ) : null}
-              {"url" in project && project.url && "caseStudy" in project && project.caseStudy
-                ? " · "
-                : null}
-              {"caseStudy" in project && project.caseStudy ? (
-                <a href={project.caseStudy}>Read the case study</a>
-              ) : null}
-            </p>
-          </article>
-        ))}
       </section>
 
       <section id="samples">
