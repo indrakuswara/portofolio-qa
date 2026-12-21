@@ -97,11 +97,13 @@ export default async function PersonalProjectDetail({
 
       <section>
         <h2 className="project-h">The flow</h2>
-        <EvidenceImage
-          src={project.flowchart.src}
-          alt={project.flowchart.alt}
-          caption={project.flowchart.caption}
-        />
+        <div className="flowchart-figure">
+          <EvidenceImage
+            src={project.flowchart.src}
+            alt={project.flowchart.alt}
+            caption={project.flowchart.caption}
+          />
+        </div>
       </section>
 
       {project.sections.map((section) => (

@@ -408,4 +408,18 @@ test("every personal project detail carries a flowchart diagram", () => {
   );
   assert.match(detail, /project\.flowchart/, "detail page renders the flowchart");
   assert.match(detail, /The flow/, "flowchart has its own section");
+  assert.match(
+    detail,
+    /className="flowchart-figure"/,
+    "flowchart is wrapped in a size-constrained figure"
+  );
+  const css = readFileSync(
+    new URL("../src/app/globals.css", import.meta.url),
+    "utf8"
+  );
+  assert.match(
+    css,
+    /\.flowchart-figure\s*\{[^}]*max-width:\s*460px;[^}]*margin-inline:\s*auto;/s,
+    "flowchart figure is capped at 460px and centered"
+  );
 });
