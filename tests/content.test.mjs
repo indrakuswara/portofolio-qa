@@ -386,3 +386,26 @@ test("personal project evidence images open in a popup", () => {
   assert.match(comp, /showModal/);
   assert.match(comp, /aria-label/);
 });
+
+test("every personal project detail carries a flowchart diagram", () => {
+  for (const project of content.projects) {
+    assert.ok(project.flowchart, `flowchart missing: ${project.slug}`);
+    assert.equal(
+      project.flowchart.src,
+      `/personal-projects/${project.slug}/flowchart.svg`,
+      `flowchart path: ${project.slug}`
+    );
+    assert.ok(project.flowchart.alt.length > 0, `flowchart alt missing: ${project.slug}`);
+    assert.ok(project.flowchart.caption.length > 0, `flowchart caption missing: ${project.slug}`);
+    assert.ok(
+      existsSync(new URL(`../public${project.flowchart.src}`, import.meta.url)),
+      `flowchart file missing from public/: ${project.flowchart.src}`
+    );
+  }
+  const detail = readFileSync(
+    new URL("../src/app/personal-projects/[slug]/page.tsx", import.meta.url),
+    "utf8"
+  );
+  assert.match(detail, /project\.flowchart/, "detail page renders the flowchart");
+  assert.match(detail, /The flow/, "flowchart has its own section");
+});

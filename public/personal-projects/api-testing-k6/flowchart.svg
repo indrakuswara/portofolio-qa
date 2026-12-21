@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 368" role="img" aria-label="API Testing and k6 flow" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>API Testing and k6 flow</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/></marker>
+</defs>
+<rect x="0" y="0" width="640" height="368" fill="#ffffff"/>
+<rect x="80" y="24" width="480" height="78" rx="14" fill="#f0fdfa" stroke="#0F766E" stroke-width="2"/>
+<text x="320" y="59" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">One API, two kinds of proof</text>
+<text x="320" y="89" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Functional correctness, then pressure</text>
+<path d="M 320 106 L 320 119 L 170 119 L 170 132" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="24" y="138" width="292" height="92" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<text x="170" y="180" font-size="24" font-weight="600" fill="#1a1a1a" text-anchor="middle">28 API tests</text>
+<text x="170" y="210" font-size="19" font-weight="400" fill="#555555" text-anchor="middle">Functional, Zod schemas</text>
+<path d="M 320 106 L 320 119 L 470 119 L 470 132" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="324" y="138" width="292" height="92" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<text x="470" y="170" font-size="24" font-weight="600" fill="#1a1a1a" text-anchor="middle">5 k6 scenarios</text>
+<text x="470" y="196" font-size="19" font-weight="400" fill="#555555" text-anchor="middle">Smoke, load, spike,</text>
+<text x="470" y="220" font-size="19" font-weight="400" fill="#555555" text-anchor="middle">soak, stress</text>
+<path d="M 170 234 L 170 247 L 320 247 L 320 260" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<path d="M 470 234 L 470 247 L 320 247 L 320 260" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="266" width="480" height="78" rx="14" fill="#f0fdfa" stroke="#0F766E" stroke-width="2"/>
+<text x="320" y="301" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Results checked</text>
+<text x="320" y="331" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Guarded from the public demo API</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1056" role="img" aria-label="AI QA Agents flow" font-family="Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+<title>AI QA Agents flow</title>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0F766E"/></marker>
+</defs>
+<rect x="0" y="0" width="640" height="1056" fill="#ffffff"/>
+<rect x="80" y="24" width="480" height="78" rx="14" fill="#f0fdfa" stroke="#0F766E" stroke-width="2"/>
+<circle cx="114" cy="63" r="17" fill="#0F766E"/>
+<text x="114" y="70" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="351" y="59" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Story</text>
+<text x="351" y="89" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">One story enters the workflow</text>
+<path d="M 320 106 L 320 132" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="138" width="480" height="78" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<circle cx="114" cy="177" r="17" fill="#0F766E"/>
+<text x="114" y="184" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="351" y="173" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Story intake agent</text>
+<text x="351" y="203" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Portable Markdown playbook</text>
+<path d="M 320 220 L 320 246" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="252" width="480" height="78" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<circle cx="114" cy="291" r="17" fill="#0F766E"/>
+<text x="114" y="298" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="351" y="287" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">QA reviewer agent</text>
+<text x="351" y="317" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Gaps and questions first</text>
+<path d="M 320 334 L 320 360" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="110" y="366" width="420" height="46" rx="23" fill="#0F766E"/>
+<text x="320" y="396" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">HUMAN GATE 1: AFTER QA REVIEW</text>
+<path d="M 320 416 L 320 442" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="448" width="480" height="78" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<circle cx="114" cy="487" r="17" fill="#0F766E"/>
+<text x="114" y="494" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="351" y="483" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Test planner agent</text>
+<text x="351" y="513" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Spec before any test code</text>
+<path d="M 320 530 L 320 556" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="110" y="562" width="420" height="46" rx="23" fill="#0F766E"/>
+<text x="320" y="592" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">HUMAN GATE 2: AFTER THE TEST PLAN</text>
+<path d="M 320 612 L 320 638" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="644" width="480" height="78" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<circle cx="114" cy="683" r="17" fill="#0F766E"/>
+<text x="114" y="690" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="351" y="679" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Test generator agent</text>
+<text x="351" y="709" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Playwright tests, verified live</text>
+<path d="M 320 726 L 320 752" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="758" width="480" height="78" rx="14" fill="#ffffff" stroke="#cbd5d1" stroke-width="2"/>
+<circle cx="114" cy="797" r="17" fill="#0F766E"/>
+<text x="114" y="804" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="351" y="793" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Test healer agent</text>
+<text x="351" y="823" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Propose only, assertions untouched</text>
+<path d="M 320 840 L 320 866" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="110" y="872" width="420" height="46" rx="23" fill="#0F766E"/>
+<text x="320" y="902" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">HUMAN GATE 3: BEFORE MERGE</text>
+<path d="M 320 922 L 320 948" stroke="#0F766E" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+<rect x="80" y="954" width="480" height="78" rx="14" fill="#f0fdfa" stroke="#0F766E" stroke-width="2"/>
+<circle cx="114" cy="993" r="17" fill="#0F766E"/>
+<text x="114" y="1000" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">7</text>
+<text x="351" y="989" font-size="26" font-weight="600" fill="#1a1a1a" text-anchor="middle">Sign-off report</text>
+<text x="351" y="1019" font-size="20" font-weight="400" fill="#555555" text-anchor="middle">Real numbers, accepted and rejected</text>
+</svg>

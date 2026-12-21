@@ -95,6 +95,15 @@ export default async function PersonalProjectDetail({
         ) : null}
       </header>
 
+      <section>
+        <h2 className="project-h">The flow</h2>
+        <EvidenceImage
+          src={project.flowchart.src}
+          alt={project.flowchart.alt}
+          caption={project.flowchart.caption}
+        />
+      </section>
+
       {project.sections.map((section) => (
         <section key={section.title}>
           <h2 className="project-h">{section.title}</h2>

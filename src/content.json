@@ -68,6 +68,11 @@
    "title": "UjiCatat",
    "tools": "Next.js, TypeScript, PostgreSQL, Vercel Blob, Playwright",
    "slug": "ujicatat",
+   "flowchart": {
+    "src": "/personal-projects/ujicatat/flowchart.svg",
+    "alt": "Flowchart: quick capture with draft autosave, completeness meter, marked Ready, build suite, execute run, screenshot evidence, then public share link or PDF export",
+    "caption": "The UjiCatat flow, from quick capture to a shareable, proven run."
+   },
    "summary": "My own live web app for recording and running test cases, built to replace the spreadsheets I used every day.",
    "tagline": "Test cases, suites, runs, evidence. One home.",
    "sections": [
@@ -120,7 +125,7 @@
    ]
   },
   {
-   "body": "A **human-gated multi-agent QA workflow** that takes one story from intake to sign-off: story intake, QA review, test planning, test generation, healing proposals, and a sign-off report. **Muse is the orchestrator brain**, running specialist subagents from **portable Markdown playbooks**, with the planner, generator, and healer adapted from the official Playwright Test Agents definitions. It costs **zero rupiah** and uses no Claude. Demo cycle 001 ran read-only against the public surface of UjiCatat, my own app: **8 generated tests**, first run **5 passed, 3 failed**, and after one accepted patch and one rejected test-side heal, a rerun of **6 passed, 2 failed**.",
+   "body": "A **human-gated multi-agent QA workflow** that takes one story from intake to sign-off: story intake, QA review, test planning, test generation, healing proposals, and a sign-off report. **Muse is the orchestrator brain**, running specialist subagents from **portable Markdown playbooks**, with the planner, generator, and healer adapted from the official Playwright Test Agents definitions. The playbooks are **runtime-neutral**, so the same workflow is designed to run on other agent runtimes. Demo cycle 001 ran read-only against the public surface of UjiCatat, my own app: **8 generated tests**, first run **5 passed, 3 failed**, and after one accepted patch and one rejected test-side heal, a rerun of **6 passed, 2 failed**.",
    "linkLabel": "github.com/indrakuswara/ai-qa-agents",
    "sections": [
     {
@@ -154,6 +159,11 @@
     }
    ],
    "slug": "ai-qa-agents",
+   "flowchart": {
+    "src": "/personal-projects/ai-qa-agents/flowchart.svg",
+    "alt": "Flowchart: story, intake agent, QA reviewer agent, human gate, test planner agent, human gate, test generator agent, test healer agent proposing patches only, human gate before merge, sign-off report",
+    "caption": "The AI QA Agents flow: six specialist agents, three human gates, one sign-off report."
+   },
    "summary": "Human-gated multi-agent QA workflow with portable Markdown playbooks, proven on UjiCatat: 8 generated tests, a rejected heal, and a real bug found.",
    "tagline": "Agents do the legwork. A human still gates the decisions.",
    "title": "AI QA Agents",
@@ -167,6 +177,11 @@
    "tools": "Playwright, TypeScript, GitHub Actions",
    "url": "https://github.com/indrakuswara/perpustakaan-shalawat",
    "slug": "deploy-validation",
+   "flowchart": {
+    "src": "/personal-projects/deploy-validation/flowchart.svg",
+    "alt": "Flowchart: production deploy succeeds, deployment_status trigger, Playwright smoke with full CRUD on uniquely marked data, cleanup in the same run, per-test report with screenshots",
+    "caption": "The deploy validation flow, from production deploy to per-test report."
+   },
    "summary": "Post-deploy Playwright smoke validation against production, with full CRUD on uniquely marked test data and a screenshot for every test.",
    "tagline": "Every production deploy, validated against production itself.",
    "sections": [
@@ -194,6 +209,11 @@
    "tools": "Pact, TypeScript",
    "url": "https://github.com/indrakuswara/contract-testing-pact",
    "slug": "contract-testing-pact",
+   "flowchart": {
+    "src": "/personal-projects/contract-testing-pact/flowchart.svg",
+    "alt": "Flowchart: ReaderWeb consumer contract with 2 interactions, Pact file, provider verification replayed against production, then result posted if the contract holds or breakage caught if it does not",
+    "caption": "The Pact flow: the consumer writes the contract, production proves it still holds."
+   },
    "summary": "Consumer-driven contract testing with Pact: a 2-interaction ReaderWeb contract verified against the live site in about 2.4 seconds.",
    "tagline": "The contract between consumer and provider, replayed against production.",
    "sections": [
@@ -221,6 +241,11 @@
    "tools": "TypeScript, Zod, k6",
    "url": "https://github.com/indrakuswara/api-testing-k6",
    "slug": "api-testing-k6",
+   "flowchart": {
+    "src": "/personal-projects/api-testing-k6/flowchart.svg",
+    "alt": "Flowchart: 28 functional API tests with Zod schema validation and 5 k6 scenarios (smoke, load, spike, soak, stress) in parallel, then results checked",
+    "caption": "The API testing flow: functional correctness and performance pressure in parallel."
+   },
    "summary": "28 functional API tests with Zod schema validation, plus 5 guarded k6 performance scenarios.",
    "tagline": "Functional correctness first, then performance under five kinds of pressure.",
    "sections": [
@@ -247,6 +272,11 @@
    "tools": "Playwright, TypeScript, GitHub Actions",
    "url": "https://github.com/indrakuswara/saucedemo-automation",
    "slug": "saucedemo-e2e",
+   "flowchart": {
+    "src": "/personal-projects/saucedemo-e2e/flowchart.svg",
+    "alt": "Flowchart: Page Object Model, 78 test cases with 233 assertions, CI on GitHub Actions across Chromium, Firefox, and WebKit, HTML report on every run",
+    "caption": "The SauceDemo flow, from Page Objects to the HTML report."
+   },
    "summary": "Playwright and TypeScript E2E framework on the Page Object Model: 78 test cases, 233 assertions, 3 browsers, HTML reports in CI.",
    "tagline": "A Page Object Model framework that runs the same suite on three browsers.",
    "sections": [
