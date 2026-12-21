@@ -58,10 +58,11 @@ test("tools and skills sections are populated", () => {
 });
 
 test("projects carry the verified numbers, without investigation tags", () => {
-  assert.equal(content.projects.length, 5);
-  const [ujicatat, deploy, pact, api, sauce] = content.projects;
+  assert.equal(content.projects.length, 6);
+  const [ujicatat, agents, deploy, pact, api, sauce] = content.projects;
   assert.deepEqual(content.projects.map((p) => p.title), [
     "UjiCatat",
+    "AI QA Agents",
     "Deploy Validation Automation",
     "Contract Testing with Pact",
     "API Testing + k6 Performance",
@@ -86,6 +87,13 @@ test("projects carry the verified numbers, without investigation tags", () => {
   assert.match(ujicatat.body, /recording and running test cases/);
   assert.doesNotMatch(ujicatat.body, /automation|smoke|every deploy/i);
   assert.match(ujicatat.tools, /Next\.js, TypeScript, PostgreSQL/);
+  assert.equal(agents.url, "https://github.com/indrakuswara/ai-qa-agents");
+  assert.match(agents.tools, /Muse, Playwright, TypeScript, Markdown playbooks/);
+  assert.match(agents.body, /human-gated/);
+  assert.match(agents.body, /8 generated tests/);
+  assert.match(agents.body, /5 passed, 3 failed/);
+  assert.match(agents.body, /6 passed, 2 failed/);
+  assert.doesNotMatch(JSON.stringify(agents), /100% automated|automation report/i);
   assert.match(deploy.tools, /Playwright, TypeScript, GitHub Actions/);
   assert.match(pact.tools, /Pact, TypeScript/);
   assert.match(api.tools, /TypeScript, Zod, k6/);
@@ -306,7 +314,7 @@ test("copy is English only, no Indonesian filler words", () => {
 });
 
 test("personal project pages: list, details with evidence, video only on UjiCatat", () => {
-  const slugs = ["ujicatat", "deploy-validation", "contract-testing-pact", "api-testing-k6", "saucedemo-e2e"];
+  const slugs = ["ujicatat", "ai-qa-agents", "deploy-validation", "contract-testing-pact", "api-testing-k6", "saucedemo-e2e"];
   assert.deepEqual(content.projects.map((p) => p.slug), slugs, "personal project slugs in order");
   for (const project of content.projects) {
     assert.ok(project.summary.length > 0, `summary missing: ${project.slug}`);

@@ -120,6 +120,47 @@
    ]
   },
   {
+   "body": "A **human-gated multi-agent QA workflow** that takes one story from intake to sign-off: story intake, QA review, test planning, test generation, healing proposals, and a sign-off report. **Muse is the orchestrator brain**, running specialist subagents from **portable Markdown playbooks**, with the planner, generator, and healer adapted from the official Playwright Test Agents definitions. It costs **zero rupiah** and uses no Claude. Demo cycle 001 ran read-only against the public surface of UjiCatat, my own app: **8 generated tests**, first run **5 passed, 3 failed**, and after one accepted patch and one rejected test-side heal, a rerun of **6 passed, 2 failed**.",
+   "linkLabel": "github.com/indrakuswara/ai-qa-agents",
+   "sections": [
+    {
+     "title": "The problem",
+     "body": "AI QA demos usually claim full automation and show a green terminal. I wanted the opposite: a workflow where agents do the legwork but **a human still gates the decisions** that matter, after QA review, after the test plan, and before anything merges. The healer may propose patches, but it is **never allowed to change an assertion** to make a failing test pass. That rule is the whole point, and the first demo cycle proved why."
+    },
+    {
+     "title": "The workflow",
+     "body": "Six specialist agents, each defined by a portable .md playbook in the repo: story intake, QA reviewer, test planner, test generator, test healer, and sign-off reporter. Muse orchestrates them and runs each as a subagent with its own context. The planner, generator, and healer playbooks are adapted from the **official Playwright Test Agents definitions**, with three official healer instructions deliberately reversed: no assertion changes, no test.fixme() for genuinely failing tests, and human gates instead of never asking the user. The playbooks are runtime-neutral, so the same workflow can run on free agent runtimes.",
+     "img": "/personal-projects/ai-qa-agents/login-page.jpg",
+     "alt": "UjiCatat signed-out login page, captured by a generated test during demo cycle 001",
+     "caption": "The signed-out UjiCatat login page, captured by a generated test in demo cycle 001. The whole cycle ran read-only against production."
+    },
+    {
+     "title": "Demo cycle 001: the healer said no",
+     "body": "The story covered UjiCatat public surfaces: login, share links, and unknown paths. QA review raised **10 gaps and 11 questions** before any test was written. The generator produced **8 generated tests**; run one finished **5 passed, 3 failed** in 31.6 seconds. The healer diagnosed all three failures as title-only. One was a spec assumption worth amending, and that patch was accepted. The other two exposed a **real UjiCatat bug**: an invalid share link shows a Link not found heading, but the hydrated tab title claims a shared document loaded. Healing the test would have blessed that contradiction, so the **test-side heal was rejected**, a low-severity bug draft was written instead, and the rerun finished **6 passed, 2 failed** in 26.2 seconds.",
+     "img": "/personal-projects/ai-qa-agents/invalid-share-link.jpg",
+     "alt": "Invalid UjiCatat share link page showing a Link not found heading",
+     "caption": "The invalid share link page from the demo cycle: heading says Link not found, while the hydrated tab title says a shared document loaded. That mismatch is the bug the workflow refused to heal away."
+    },
+    {
+     "title": "The evidence",
+     "body": "Every stage left an artifact in the repo: the story, the intake and QA review, the test plan spec, the generated tests, run outputs, the healer proposal with accepted and rejected patches, and the sign-off report with real numbers. The suite is **deliberately not claimed green**: two tests stay red until the UjiCatat title bug is fixed, and their rerun is the proof.",
+     "img": "/personal-projects/ai-qa-agents/sign-off-summary.jpg",
+     "alt": "Demo cycle 001 sign-off summary: 8 generated tests, run 1 five passed three failed, rerun six passed two failed",
+     "caption": "Demo cycle 001 sign-off summary, from reports/001-sign-off.md in the public repo."
+    },
+    {
+     "title": "Honest limits",
+     "body": "This is **not fully automated** and does not claim to be. One demo cycle is one cycle: no cycle-time savings are claimed without a measured baseline, the healer proposes and a human disposes, and a valid share link flow still needs a signed-in cycle. What it does prove is the chain working end to end on a real product, catching a real bug, and refusing to hide it."
+    }
+   ],
+   "slug": "ai-qa-agents",
+   "summary": "Human-gated multi-agent QA workflow with portable Markdown playbooks, proven on UjiCatat: 8 generated tests, a rejected heal, and a real bug found.",
+   "tagline": "Agents do the legwork. A human still gates the decisions.",
+   "title": "AI QA Agents",
+   "tools": "Muse, Playwright, TypeScript, Markdown playbooks",
+   "url": "https://github.com/indrakuswara/ai-qa-agents"
+  },
+  {
    "body": "Post-deploy smoke validation for a live Next.js site on Vercel. Every successful production deploy triggers the Playwright + TypeScript suite automatically. It runs **full CRUD against production** with uniquely-marked test data, published briefly, then deleted in the same run, and posts a per-test report with a screenshot for every test to a hidden owner page. Verified run (Dec 2026): **48 passed, 0 failed**, with 22 local-environment tests skipped in production by design, and **63 screenshots** uploaded.",
    "linkLabel": "github.com/indrakuswara/perpustakaan-shalawat",
    "title": "Deploy Validation Automation",
