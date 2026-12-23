@@ -43,7 +43,8 @@ test("experience lists all four roles with detailed bullets", () => {
 test("tools and skills sections are populated", () => {
   const evidencedTools = [
     "Playwright", "Selenium", "Katalon Studio", "Postman", "k6", "JMeter", "Jira",
-    "GitHub Actions", "GitLab", "Git", "MySQL", "MongoDB", "SQLite", "Microsoft Excel",
+    "Trello", "ClickUp", "GitHub Actions", "GitLab", "Git", "MySQL", "PostgreSQL",
+    "MongoDB", "SQLite", "Firebase Crashlytics", "Chucker", "Microsoft Excel",
   ];
   assert.deepEqual(
     [...content.tools].sort(),
@@ -54,6 +55,9 @@ test("tools and skills sections are populated", () => {
   assert.ok(content.techSkills.some((s) => /contract testing/i.test(s)));
   assert.ok(content.techSkills.some((s) => /AI-assisted development/.test(s)));
   assert.ok(content.techSkills.some((s) => /Prompt engineering/.test(s)));
+  assert.ok(content.techSkills.includes("Agile/Scrum"));
+  assert.ok(content.techSkills.includes("Gherkin"));
+  assert.ok(content.techSkills.includes("SQL"));
   assert.ok(content.softSkills.length >= 3);
 });
 

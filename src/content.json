@@ -654,7 +654,10 @@
   "Manual and exploratory testing",
   "Cross-device testing (Android, iOS, Web)",
   "AI-assisted development",
-  "Prompt engineering and AI output verification"
+  "Prompt engineering and AI output verification",
+  "Agile/Scrum",
+  "Gherkin",
+  "SQL"
  ],
  "tools": [
   "Playwright",
@@ -664,12 +667,17 @@
   "k6",
   "JMeter",
   "Jira",
+  "Trello",
+  "ClickUp",
   "GitHub Actions",
   "GitLab",
   "Git",
   "MySQL",
+  "PostgreSQL",
   "MongoDB",
   "SQLite",
+  "Firebase Crashlytics",
+  "Chucker",
   "Microsoft Excel"
  ],
  "workProjects": [
