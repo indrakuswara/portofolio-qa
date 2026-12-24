@@ -476,3 +476,14 @@ test("no teal or plain white left in css or flowchart svgs", () => {
     assert.ok(svg.includes("#211d18"), `ink missing in ${project.slug} flowchart`);
   }
 });
+
+test("polish pass: one-row desktop nav, scrollable table, roomy dialog", () => {
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /nav \{[^}]*flex-wrap: nowrap;/s, "desktop nav stays on one row");
+  assert.match(css, /nav \{[^}]*justify-content: space-between;/s, "nav spreads across the column");
+  assert.match(css, /table \{[^}]*min-width: 600px;/s, "table keeps readable columns and scrolls in its wrap");
+  assert.match(css, /\.evidence-dialog \{[^}]*width: min\(880px, 94vw\);/s, "evidence dialog opens wide");
+  assert.match(css, /section\[id\] \{[^}]*scroll-margin-top: 24px;/s, "anchor sections clear the top edge");
+  assert.match(css, /@media \(max-width: 680px\) \{\s*nav \{[^}]*flex-wrap: wrap;/s, "nav wraps before intermediate widths overflow");
+  assert.ok(css.indexOf("transition: none") > css.indexOf("transition: color 150ms"), "reduced-motion override comes after base link transition");
+});
