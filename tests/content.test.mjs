@@ -496,5 +496,8 @@ test("body text is justified with hyphenation, chrome stays left or center", () 
   }
   assert.match(css, /\.flowchart-figure figcaption \{[^}]*text-align: center;/s, "flowchart caption stays centered");
   assert.ok(!/\.evidence figcaption \{[^}]*text-align:/s.test(css), "evidence caption must not override flowchart centering (equal specificity, later wins)");
-  assert.match(css, /\.orn \{[^}]*text-align: center;/s, "footer ornament stays centered");
+  assert.ok(!css.includes(".orn"), "footer ornament styles removed");
+  const chrome = readFileSync(new URL("../src/lib/chrome.tsx", import.meta.url), "utf8");
+  assert.ok(!chrome.includes('className="orn"'), "footer ornament element removed");
+  assert.ok(!chrome.includes("&middot;"), "footer ornament dots removed");
 });

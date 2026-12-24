@@ -582,16 +582,7 @@ footer h2 {
 }
 
 .footer-quote {
-  margin-top: 8px;
-}
-
-.orn {
-  text-align: center;
-  color: var(--accent);
-  letter-spacing: 0.6em;
-  text-indent: 0.6em;
-  font-size: 12px;
-  margin: 40px 0 24px;
+  margin-top: 32px;
 }
 
 .footer-quote .q {
