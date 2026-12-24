@@ -103,6 +103,7 @@ strong {
 }
 
 .name {
+  text-align: left;
   font: 600 15px/1.4 var(--sans);
   letter-spacing: 0.02em;
   color: var(--ink);
@@ -110,18 +111,21 @@ strong {
 }
 
 .meta {
+  text-align: left;
   font: 13px/1.6 var(--sans);
   color: var(--muted);
   margin: 4px 0 0;
 }
 
 .contact-line {
+  text-align: left;
   font: 13px/1.6 var(--sans);
   color: var(--muted);
   margin: 2px 0 0;
 }
 
 .back {
+  text-align: left;
   font: 13px/1.6 var(--sans);
   color: var(--muted);
   margin: 0;
@@ -172,6 +176,7 @@ header h1 em {
 }
 
 .role {
+  text-align: left;
   color: var(--accent-dark);
   font-style: italic;
   font-size: 18px;
@@ -271,6 +276,13 @@ h3 {
   margin: 24px 0 8px;
 }
 
+/* Body copy justified (Juple request); hyphens keep narrow column from rivers */
+p,
+li {
+  text-align: justify;
+  hyphens: auto;
+}
+
 p {
   margin: 0 0 16px;
 }
@@ -341,6 +353,7 @@ li::before {
 }
 
 .work-project .company {
+  text-align: left;
   font: 13px/1.6 var(--sans);
   letter-spacing: 0.04em;
   color: var(--muted);
@@ -348,6 +361,8 @@ li::before {
 }
 
 .tools-line {
+  text-align: left;
+  hyphens: manual;
   font: 13px/1.6 var(--sans);
   color: var(--muted);
 }
@@ -372,7 +387,13 @@ li::before {
   color: var(--muted);
 }
 
+.skills-line {
+  text-align: left;
+  hyphens: manual;
+}
+
 .sample-note {
+  text-align: left;
   color: var(--muted);
   font-style: italic;
   font-size: 18px;
@@ -494,6 +515,7 @@ td:first-child {
 }
 
 .evidence-dialog p {
+  text-align: left;
   color: var(--muted);
   font-style: italic;
   font-size: 15px;
@@ -554,6 +576,7 @@ footer h2 {
 }
 
 .footer-links {
+  text-align: left;
   font: 13px/1.6 var(--sans);
   color: var(--muted);
 }
@@ -572,6 +595,7 @@ footer h2 {
 }
 
 .footer-quote .q {
+  text-align: left;
   font-style: italic;
   font-size: 18px;
   color: var(--ink);
@@ -579,12 +603,14 @@ footer h2 {
 }
 
 .footer-note {
+  text-align: left;
   font-size: 15px;
   color: var(--muted);
   margin-bottom: 0;
 }
 
 .sig {
+  text-align: left;
   font-style: italic;
   color: var(--accent-dark);
   margin: 16px 0 0;

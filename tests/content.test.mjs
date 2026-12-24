@@ -172,7 +172,6 @@ test("page is a clean document: CV link kept, mascot hero gone", () => {
 test("L text-first palette: paper, ink, rust, Georgia, narrow column", () => {
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   assert.match(css, /^a \{[^}]*color: var\(--text\)/m);
-  assert.ok(!css.includes("text-align: justify"), "text-first layout is left aligned");
   for (const token of ["#f6f1e6", "#211d18", "#b4552d", "#8f3d1c", "#efe3cf", "Georgia", "max-width: 680px"]) {
     assert.ok(css.toLowerCase().includes(token.toLowerCase()), `palette token missing from css: ${token}`);
   }
@@ -486,4 +485,16 @@ test("polish pass: one-row desktop nav, scrollable table, roomy dialog", () => {
   assert.match(css, /section\[id\] \{[^}]*scroll-margin-top: 24px;/s, "anchor sections clear the top edge");
   assert.match(css, /@media \(max-width: 680px\) \{\s*nav \{[^}]*flex-wrap: wrap;/s, "nav wraps before intermediate widths overflow");
   assert.ok(css.indexOf("transition: none") > css.indexOf("transition: color 150ms"), "reduced-motion override comes after base link transition");
+});
+
+test("body text is justified with hyphenation, chrome stays left or center", () => {
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  assert.match(css, /^p,\s*\nli \{[^}]*text-align: justify;[^}]*hyphens: auto;/ms, "paragraphs and list items justified with hyphens");
+  for (const sel of [".name", ".meta", ".contact-line", ".back", ".role", ".company", ".tools-line", ".footer-links", ".footer-quote .q", ".footer-note", ".sig", ".evidence-dialog p", ".sample-note", ".skills-line"]) {
+    const escaped = sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.match(css, new RegExp(`${escaped} \\{[^}]*text-align: left;`, "s"), `${sel} stays left aligned`);
+  }
+  assert.match(css, /\.flowchart-figure figcaption \{[^}]*text-align: center;/s, "flowchart caption stays centered");
+  assert.ok(!/\.evidence figcaption \{[^}]*text-align:/s.test(css), "evidence caption must not override flowchart centering (equal specificity, later wins)");
+  assert.match(css, /\.orn \{[^}]*text-align: center;/s, "footer ornament stays centered");
 });

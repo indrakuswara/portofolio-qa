@@ -72,11 +72,11 @@ export default function Home() {
       <section id="skills">
         <h2>Tools &amp; Skills</h2>
         <h3>Tools</h3>
-        <p>{content.tools.join(" · ")}</p>
+        <p className="skills-line">{content.tools.join(" · ")}</p>
         <h3>Technical Skills</h3>
-        <p>{content.techSkills.join(" · ")}</p>
+        <p className="skills-line">{content.techSkills.join(" · ")}</p>
         <h3>Soft Skills</h3>
-        <p>{content.softSkills.join(" · ")}</p>
+        <p className="skills-line">{content.softSkills.join(" · ")}</p>
       </section>
 
       <section id="samples">
