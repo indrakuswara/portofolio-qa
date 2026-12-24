@@ -169,11 +169,17 @@ test("page is a clean document: CV link kept, mascot hero gone", () => {
   );
 });
 
-test("all links are black and tab icon matches the clean design", () => {
+test("L text-first palette: paper, ink, rust, Georgia, narrow column", () => {
   const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
   assert.match(css, /^a \{[^}]*color: var\(--text\)/m);
-  assert.match(css, /^p \{[^}]*text-align: justify/m);
-  assert.match(css, /^li \{[^}]*text-align: justify/m);
+  assert.ok(!css.includes("text-align: justify"), "text-first layout is left aligned");
+  for (const token of ["#f6f1e6", "#211d18", "#b4552d", "#8f3d1c", "#efe3cf", "Georgia", "max-width: 680px"]) {
+    assert.ok(css.toLowerCase().includes(token.toLowerCase()), `palette token missing from css: ${token}`);
+  }
+  assert.match(css, /\.mono \{[^}]*box-shadow: 3px 3px 0/s, "framed monogram with offset shadow");
+  assert.match(css, /\.lede::first-letter/, "drop cap on the lede");
+  assert.match(css, /counter\(section, decimal-leading-zero\)/, "numbered sections");
+  assert.match(css, /\.pull \{[^}]*border-left: 2px solid var\(--accent\)/s, "pull metric with rust rule");
   assert.ok(
     existsSync(new URL("../src/app/icon.png", import.meta.url)),
     "tab icon missing"
@@ -426,4 +432,47 @@ test("every personal project detail carries a flowchart diagram", () => {
     /\.flowchart-figure\s*\{[^}]*max-width:\s*460px;[^}]*margin-inline:\s*auto;/s,
     "flowchart figure is capped at 460px and centered"
   );
+});
+
+test("philosophy quote lives only in the footer, on every page", () => {
+  const chrome = readFileSync(new URL("../src/lib/chrome.tsx", import.meta.url), "utf8");
+  assert.match(chrome, /content\.philosophy\.quote/, "footer quote component renders the philosophy");
+  assert.match(chrome, /className="mono"/, "monogram component present");
+  const pages = [
+    "../src/app/page.tsx",
+    "../src/app/work-projects/page.tsx",
+    "../src/app/personal-projects/page.tsx",
+    "../src/app/personal-projects/[slug]/page.tsx",
+    "../src/app/samples/[slug]/page.tsx",
+  ];
+  for (const path of pages) {
+    const src = readFileSync(new URL(path, import.meta.url), "utf8");
+    assert.match(src, /<Monogram \/>/, `monogram missing: ${path}`);
+    assert.match(src, /<FooterQuote \/>/, `footer quote missing: ${path}`);
+    assert.ok(!src.includes("content.philosophy"), `philosophy must not render outside the footer: ${path}`);
+    const footerAt = src.indexOf("<footer");
+    assert.ok(footerAt > -1 && src.indexOf("<FooterQuote />") > footerAt, `quote must sit inside the footer: ${path}`);
+  }
+  const home = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
+  assert.ok(!home.includes('className="philosophy"'), "philosophy moved out of About");
+  assert.match(home, /less miserable/, "text-first statement headline on the front page");
+  assert.match(home, /className="pull"/, "pull metric on the front page");
+});
+
+test("no teal or plain white left in css or flowchart svgs", () => {
+  const css = readFileSync(new URL("../src/app/globals.css", import.meta.url), "utf8");
+  const banned = ["#0f766e", "#115e59", "#f0fdfa", "#cbd5d1", "#f4f7f7", "#ffffff", "#fff;", "#fff)", "teal"];
+  for (const token of banned) {
+    assert.ok(!css.toLowerCase().includes(token), `old palette token in css: ${token}`);
+  }
+  for (const project of content.projects) {
+    const svg = readFileSync(new URL(`../public${project.flowchart.src}`, import.meta.url), "utf8");
+    for (const token of banned) {
+      assert.ok(!svg.toLowerCase().includes(token), `old palette token in ${project.slug} flowchart: ${token}`);
+    }
+    assert.ok(svg.includes("#b4552d"), `rust missing in ${project.slug} flowchart`);
+    assert.ok(svg.includes("#f6f1e6"), `paper missing in ${project.slug} flowchart`);
+    assert.ok(svg.includes("#efe3cf"), `warm fill missing in ${project.slug} flowchart`);
+    assert.ok(svg.includes("#211d18"), `ink missing in ${project.slug} flowchart`);
+  }
 });

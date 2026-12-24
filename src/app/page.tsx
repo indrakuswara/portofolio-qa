@@ -1,39 +1,55 @@
 import content from "../content.json";
 import { rich } from "../lib/rich";
 import { Nav } from "../lib/nav";
+import { Monogram, FooterQuote } from "../lib/chrome";
 
 export default function Home() {
   return (
     <main className="page">
       <header>
-        <h1>{content.name}</h1>
-        <p className="role">
-          {content.role} | {content.location}
-        </p>
-        <p className="contact-line">
-          <a href={`mailto:${content.email}`}>Email</a>
-          {" · "}
-          <a href={content.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
-          {" · "}
-          <a href={content.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
-          {" · "}
-          <a href="/IndraKuswara_CV.pdf" download>
-            Download CV
-          </a>
-        </p>
+        <div className="top">
+          <Monogram />
+          <div>
+            <p className="name">{content.name}</p>
+            <p className="meta">
+              {content.role} | {content.location}
+            </p>
+            <p className="contact-line">
+              <a href={`mailto:${content.email}`}>Email</a>
+              {" · "}
+              <a href={content.linkedin} target="_blank" rel="noreferrer">
+                LinkedIn
+              </a>
+              {" · "}
+              <a href={content.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              {" · "}
+              <a href="/IndraKuswara_CV.pdf" download>
+                Download CV
+              </a>
+            </p>
+          </div>
+        </div>
+        <hr className="rule" />
+        <h1 className="statement">
+          I test supply chain software for a living, and I build small tools
+          that make testing <em>less miserable.</em>
+        </h1>
         <Nav />
       </header>
 
       <section id="about">
         <h2>About</h2>
-        <p>{rich(content.about)}</p>
-        <p className="philosophy">
-          &ldquo;{content.philosophy.quote}&rdquo; {content.philosophy.note}
+        <p>
+          <span className="dropcap">QA</span>
+          {rich(content.about.slice(2))}
         </p>
+        <div className="pull">
+          <span>51</span> critical features automated &middot; regression{" "}
+          <span>4 hours &rarr; under 1</span> &middot; <span>95%</span> of
+          new-release features covered
+        </div>
       </section>
 
       <section id="experience">
@@ -86,7 +102,7 @@ export default function Home() {
 
       <footer id="contact">
         <h2>Contact</h2>
-        <p>
+        <p className="footer-links">
           <a href={`mailto:${content.email}`}>{content.email}</a>
           {" · "}
           <a href={content.linkedin} target="_blank" rel="noreferrer">
@@ -97,6 +113,7 @@ export default function Home() {
             github.com/indrakuswara
           </a>
         </p>
+        <FooterQuote />
       </footer>
     </main>
   );

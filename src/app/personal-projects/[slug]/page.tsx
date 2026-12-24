@@ -4,6 +4,7 @@ import content from "../../../content.json";
 import { rich } from "../../../lib/rich";
 import { Nav } from "../../../lib/nav";
 import { EvidenceImage } from "../../../lib/evidence-image";
+import { Monogram, FooterQuote } from "../../../lib/chrome";
 
 export function generateStaticParams() {
   return content.projects.map((project) => ({ slug: project.slug }));
@@ -62,12 +63,19 @@ export default async function PersonalProjectDetail({
   return (
     <main className="page">
       <header>
-        <p className="back">
-          <a href="/personal-projects">&larr; Personal Projects</a>
-        </p>
+        <div className="top">
+          <Monogram />
+          <div>
+            <p className="name">Indra Kuswara</p>
+            <p className="back">
+              <a href="/personal-projects">&larr; Personal Projects</a>
+            </p>
+          </div>
+        </div>
+        <hr className="rule" />
         <h1>{project.title}</h1>
         <p className="role">{project.tagline}</p>
-        <p>{rich(project.body)}</p>
+        <p className="lede">{rich(project.body)}</p>
         <p className="tools-line">Tools: {project.tools}</p>
         {"url" in project && project.url ? (
           <p>
@@ -121,11 +129,12 @@ export default async function PersonalProjectDetail({
       ))}
 
       <footer>
-        <p>
+        <p className="footer-links">
           <a href="/personal-projects">All personal projects</a>
           {" · "}
           <a href="/">Back to portfolio</a>
         </p>
+        <FooterQuote />
       </footer>
     </main>
   );

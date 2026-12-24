@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import content from "../../content.json";
 import { Nav } from "../../lib/nav";
+import { Monogram, FooterQuote } from "../../lib/chrome";
 
 export const metadata: Metadata = {
   title: "Personal Projects | Indra Kuswara",
@@ -12,12 +13,19 @@ export default function PersonalProjects() {
   return (
     <main className="page">
       <header>
-        <p className="back">
-          <a href="/">&larr; Indra Kuswara</a>
-        </p>
+        <div className="top">
+          <Monogram />
+          <div>
+            <p className="name">Indra Kuswara</p>
+            <p className="back">
+              <a href="/">&larr; Back to portfolio</a>
+            </p>
+          </div>
+        </div>
+        <hr className="rule" />
         <h1>Personal Projects</h1>
         <p className="role">Built, shipped, and evidenced</p>
-        <p>
+        <p className="lede">
           Projects I build outside work to practice what I preach: real
           products, real test suites, and evidence you can check. Open one
           for the story and the proof.
@@ -38,11 +46,12 @@ export default function PersonalProjects() {
       </section>
 
       <footer>
-        <p>
+        <p className="footer-links">
           <a href="/">Back to portfolio</a>
           {" · "}
           <a href="/work-projects">Work Projects</a>
         </p>
+        <FooterQuote />
       </footer>
     </main>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import content from "../../content.json";
 import { Nav } from "../../lib/nav";
 import { rich } from "../../lib/rich";
+import { Monogram, FooterQuote } from "../../lib/chrome";
 
 export const metadata: Metadata = {
   title: "Work Projects | Indra Kuswara",
@@ -13,12 +14,19 @@ export default function WorkProjects() {
   return (
     <main className="page">
       <header>
-        <p className="back">
-          <a href="/">&larr; Indra Kuswara</a>
-        </p>
+        <div className="top">
+          <Monogram />
+          <div>
+            <p className="name">Indra Kuswara</p>
+            <p className="back">
+              <a href="/">&larr; Back to portfolio</a>
+            </p>
+          </div>
+        </div>
+        <hr className="rule" />
         <h1>Work Projects</h1>
         <p className="role">Projects from Advotics, Narasi.tv, and Moladin</p>
-        <p>
+        <p className="lede">
           The work behind the job titles: what I tested, how I tested it, and
           what came out of it. Newest first.
         </p>
@@ -39,11 +47,12 @@ export default function WorkProjects() {
       ))}
 
       <footer>
-        <p>
+        <p className="footer-links">
           <a href="/">Back to portfolio</a>
           {" · "}
           <a href="/personal-projects">Personal Projects</a>
         </p>
+        <FooterQuote />
       </footer>
     </main>
   );

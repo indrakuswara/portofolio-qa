@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "../../../lib/nav";
 import { notFound } from "next/navigation";
 import content from "../../../content.json";
+import { Monogram, FooterQuote } from "../../../lib/chrome";
 
 type Block =
   | { type: "h"; text: string }
@@ -40,10 +41,17 @@ export default async function SamplePage({
 
   return (
     <main className="page">
-      <p className="back">
-        <a href="/#samples">&larr; Back to portfolio</a>
-      </p>
       <header>
+        <div className="top">
+          <Monogram />
+          <div>
+            <p className="name">Indra Kuswara</p>
+            <p className="back">
+              <a href="/#samples">&larr; Back to portfolio</a>
+            </p>
+          </div>
+        </div>
+        <hr className="rule" />
         <h1>{sample.title}</h1>
         <p className="sample-note">{sample.summary}</p>
         <Nav />
@@ -96,13 +104,14 @@ export default async function SamplePage({
         );
       })}
       <footer>
-        <p>
+        <p className="footer-links">
           <a href="/#samples">&larr; Back to portfolio</a>
           {" · "}
           <a href="/IndraKuswara_CV.pdf" download>
             Download CV
           </a>
         </p>
+        <FooterQuote />
       </footer>
     </main>
   );
