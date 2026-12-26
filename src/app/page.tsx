@@ -45,11 +45,6 @@ export default function Home() {
           <span className="dropcap">QA</span>
           {rich(content.about.slice(2))}
         </p>
-        <div className="pull">
-          <span>51</span> critical features automated &middot; regression{" "}
-          <span>4 hours &rarr; under 1</span> &middot; <span>95%</span> of
-          new-release features covered
-        </div>
       </section>
 
       <section id="experience">

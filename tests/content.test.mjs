@@ -178,7 +178,7 @@ test("L text-first palette: paper, ink, rust, Georgia, narrow column", () => {
   assert.match(css, /\.mono \{[^}]*box-shadow: 3px 3px 0/s, "framed monogram with offset shadow");
   assert.match(css, /\.lede::first-letter/, "drop cap on the lede");
   assert.match(css, /counter\(section, decimal-leading-zero\)/, "numbered sections");
-  assert.match(css, /\.pull \{[^}]*border-left: 2px solid var\(--accent\)/s, "pull metric with rust rule");
+  assert.ok(!/\.pull\b/.test(css), "pull metric css removed with repeated metric line");
   assert.ok(
     existsSync(new URL("../src/app/icon.png", import.meta.url)),
     "tab icon missing"
@@ -455,7 +455,7 @@ test("philosophy quote lives only in the footer, on every page", () => {
   const home = readFileSync(new URL("../src/app/page.tsx", import.meta.url), "utf8");
   assert.ok(!home.includes('className="philosophy"'), "philosophy moved out of About");
   assert.match(home, /less miserable/, "text-first statement headline on the front page");
-  assert.match(home, /className="pull"/, "pull metric on the front page");
+  assert.ok(!home.includes('className="pull"'), "repeated pull metric removed from front page");
 });
 
 test("no teal or plain white left in css or flowchart svgs", () => {
